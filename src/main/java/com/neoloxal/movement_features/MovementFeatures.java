@@ -3,6 +3,7 @@ package com.neoloxal.movement_features;
 import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.attribute.MFAttributes;
+import com.neoloxal.movement_features.listener.MFGameEvents;
 import com.neoloxal.movement_features.listener.MFModEvents;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -20,5 +21,6 @@ public class MovementFeatures {
         MFDataAttachments.register(modEventBus);
 
         modEventBus.register(MFModEvents.class);
+        NeoForge.EVENT_BUS.register(MFGameEvents.class);
     }
 }

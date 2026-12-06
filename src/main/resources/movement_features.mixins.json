@@ -3,7 +3,9 @@
   "minVersion": "0.8",
   "package": "com.neoloxal.movement_features.mixin",
   "mixins": [
-    "EntityMixin"
+    "EntityMixin",
+    "LivingEntityMixin",
+    "PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
