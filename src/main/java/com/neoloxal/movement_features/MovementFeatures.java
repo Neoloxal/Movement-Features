@@ -1,10 +1,12 @@
 package com.neoloxal.movement_features;
 
 import com.mojang.logging.LogUtils;
-import com.neoloxal.movement_features.attachment.MFDataAttachments;
-import com.neoloxal.movement_features.attribute.MFAttributes;
+import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
+import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
 import com.neoloxal.movement_features.listener.MFGameEvents;
 import com.neoloxal.movement_features.listener.MFModEvents;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;

@@ -1,4 +1,4 @@
-package com.neoloxal.movement_features.attribute;
+package com.neoloxal.movement_features.world.entity.attribute;
 
 import com.neoloxal.movement_features.MovementFeatures;
 import net.minecraft.core.Holder;

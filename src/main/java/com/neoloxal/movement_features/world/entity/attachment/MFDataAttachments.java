@@ -1,0 +1,46 @@
+package com.neoloxal.movement_features.world.entity.attachment;
+
+import com.mojang.serialization.Codec;
+import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.world.entity.PlayerMovementState;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import java.util.function.Supplier;
+
+public class MFDataAttachments {
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, MovementFeatures.MODID);
+
+    public static final Supplier<AttachmentType<Integer>> JUMPS_LEFT = ATTACHMENT_TYPES.register(
+            "jumps_left", () -> AttachmentType.builder(() -> 2).serialize(Codec.INT).build()
+    );
+
+    public static final Supplier<AttachmentType<PlayerMovementState>> MOVEMENT_STATE = ATTACHMENT_TYPES.register(
+            "movement_state", () -> AttachmentType.builder(() -> PlayerMovementState.VANILLA)
+                    .serialize(PlayerMovementState.CODEC)
+                    .sync(PlayerMovementState.STREAM_CODEC)
+                    .build()
+    );
+
+    public static void register(IEventBus eventBus) {
+        ATTACHMENT_TYPES.register(eventBus);
+    }
+
+
+    // Might be useful later...
+    private static Supplier<AttachmentType<Boolean>> booleanAttachment(final String name, final boolean defaultValue) {
+        return ATTACHMENT_TYPES.register(
+                name, () -> AttachmentType.builder(() -> defaultValue).serialize(Codec.BOOL).build()
+        );
+    }
+
+    private static Supplier<AttachmentType<Boolean>> booleanAttachmentSynced(final String name, final boolean defaultValue) {
+        return ATTACHMENT_TYPES.register(
+                name, () -> AttachmentType.builder(() -> defaultValue).serialize(Codec.BOOL).sync(ByteBufCodecs.BOOL).build()
+        );
+    }
+}
