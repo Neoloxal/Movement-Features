@@ -41,6 +41,7 @@ public class MFClientGameEvents {
                 ArrayList<Boolean> exitConditions = new ArrayList<>();
                 if (movementState.getExitType().exitFromCrouch()) exitConditions.add(options.keyShift.isDown());
                 if (movementState.getExitType().exitFromJump()) exitConditions.add(options.keyJump.isDown());
+                if (movementState.getExitType().hasExitKeyMapping()) exitConditions.add(movementState.getExitType().getExitKeyMapping().get().consumeClick());
                 for (boolean exit : exitConditions) {
                     if (exit) {
                         connection.send(new ServerboundUpdateMovementStatePayload(PlayerMovementState.VANILLA));

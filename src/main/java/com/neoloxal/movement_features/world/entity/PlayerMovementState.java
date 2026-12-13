@@ -14,11 +14,12 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.Lazy;
 
+import java.util.Optional;
 import java.util.function.IntFunction;
 
 public enum PlayerMovementState {
     VANILLA(null, null, ExitType.OTHER),
-    CRAWL(MFKeyMappings.CRAWL, PlayerMovementState::crawlReaction, new ExitType.Builder().setJump(true).setCrouch(true).build());
+    CRAWL(MFKeyMappings.CRAWL, PlayerMovementState::crawlReaction, new ExitType.Builder().setJump(true).setCrouch(true).setKeyMapping(MFKeyMappings.CRAWL).build());
 
     public static final IntFunction<PlayerMovementState> BY_ID = ByIdMap.continuous(PlayerMovementState::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
     public static final StreamCodec<ByteBuf, PlayerMovementState> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ID, PlayerMovementState::ordinal);
@@ -68,14 +69,18 @@ public enum PlayerMovementState {
 
     // What should make the player exit to the vanilla state.
     public static class ExitType {
-        public static final ExitType OTHER = new ExitType(false, false);
+        public static final ExitType OTHER = new ExitType(false, false, false, Optional.empty());
 
         private final boolean crouch;
         private final boolean jump;
+        private final boolean landing;
+        private final Optional<Lazy<KeyMapping>> keyMapping;
 
-        private ExitType(boolean crouch, boolean jump) {
+        private ExitType(boolean crouch, boolean jump, boolean landing, Optional<Lazy<KeyMapping>> keyMapping) {
             this.crouch = crouch;
             this.jump = jump;
+            this.landing = landing;
+            this.keyMapping = keyMapping;
         }
 
         public boolean exitFromCrouch() {
@@ -86,9 +91,23 @@ public enum PlayerMovementState {
             return this.jump;
         }
 
+        public boolean exitFromLanding() {
+            return this.landing;
+        }
+
+        public boolean hasExitKeyMapping() {
+            return keyMapping.isPresent();
+        }
+
+        public Lazy<KeyMapping> getExitKeyMapping() {
+            return keyMapping.get();
+        }
+
         public static class Builder {
             private boolean crouch = true;
             private boolean jump = true;
+            private boolean landing = true;
+            private Optional<Lazy<KeyMapping>> keyMapping = Optional.empty();
 
             public Builder() {}
 
@@ -102,19 +121,25 @@ public enum PlayerMovementState {
                 return this;
             }
 
+            public ExitType.Builder setLanding(boolean exitFromLanding) {
+                this.landing = exitFromLanding;
+                return this;
+            }
+
+            public ExitType.Builder setKeyMapping(Lazy<KeyMapping> keyMapping) {
+                this.keyMapping = Optional.of(keyMapping);
+                return this;
+            }
+
             public ExitType build() {
-                return new ExitType(this.crouch, this.jump);
+                return new ExitType(this.crouch, this.jump, this.landing, this.keyMapping);
             }
         }
     }
 
     public static void crawlReaction(Player player, PlayerMovementState movementState, ClientPacketListener connection) {
         if (player.onGround()) {
-            if (movementState.equals(CRAWL)) {
-                connection.send(new ServerboundUpdateMovementStatePayload(VANILLA));
-            } else {
-                connection.send(new ServerboundUpdateMovementStatePayload(CRAWL));
-            }
+            connection.send(new ServerboundUpdateMovementStatePayload(CRAWL));
         }
     }
 }
