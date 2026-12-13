@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.world.entity.PlayerMovementState;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -30,6 +31,10 @@ public class MFDataAttachments {
         ATTACHMENT_TYPES.register(eventBus);
     }
 
+    public static PlayerMovementState getMovementState(LivingEntity entity) {
+        if (entity.hasData(MOVEMENT_STATE.get())) return entity.getData(MOVEMENT_STATE.get());
+        return PlayerMovementState.VANILLA;
+    }
 
     // Might be useful later...
     private static Supplier<AttachmentType<Boolean>> booleanAttachment(final String name, final boolean defaultValue) {
