@@ -2,9 +2,10 @@ package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePayload;
-import com.neoloxal.movement_features.world.entity.PlayerMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
+import com.neoloxal.movement_features.world.entity.movement_state.state.PlayerMovementState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -29,10 +30,11 @@ public class MFGameEvents {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide()) {
             PlayerMovementState currentState = MFDataAttachments.getMovementState(entity);
-            for (PlayerMovementState movementState : PlayerMovementState.values()) {
-                if (currentState == movementState) {
-                    if (movementState.getExitType().exitFromLanding()) {
-                        Minecraft.getInstance().getConnection().send(new ServerboundUpdateMovementStatePayload(PlayerMovementState.VANILLA));
+            for (PlayerMovementStateMachine movementState : PlayerMovementStateMachine.values()) {
+                PlayerMovementState movementState1 = movementState.getMovementState();
+                if (currentState.getStateMachineState() == movementState) {
+                    if (movementState1.getExitType().exitFromLanding()) {
+                        Minecraft.getInstance().getConnection().send(new ServerboundUpdateMovementStatePayload(PlayerMovementStateMachine.VANILLA));
                     }
                 }
             }

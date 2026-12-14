@@ -2,7 +2,8 @@ package com.neoloxal.movement_features.world.entity.attachment;
 
 import com.mojang.serialization.Codec;
 import com.neoloxal.movement_features.MovementFeatures;
-import com.neoloxal.movement_features.world.entity.PlayerMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
+import com.neoloxal.movement_features.world.entity.movement_state.state.PlayerMovementState;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.IEventBus;
@@ -20,10 +21,10 @@ public class MFDataAttachments {
             "jumps_left", () -> AttachmentType.builder(() -> 2).serialize(Codec.INT).build()
     );
 
-    public static final Supplier<AttachmentType<PlayerMovementState>> MOVEMENT_STATE = ATTACHMENT_TYPES.register(
-            "movement_state", () -> AttachmentType.builder(() -> PlayerMovementState.VANILLA)
-                    .serialize(PlayerMovementState.CODEC)
-                    .sync(PlayerMovementState.STREAM_CODEC)
+    public static final Supplier<AttachmentType<PlayerMovementStateMachine>> MOVEMENT_STATE = ATTACHMENT_TYPES.register(
+            "movement_state", () -> AttachmentType.builder(() -> PlayerMovementStateMachine.VANILLA)
+                    .serialize(PlayerMovementStateMachine.CODEC)
+                    .sync(PlayerMovementStateMachine.STREAM_CODEC)
                     .build()
     );
 
@@ -32,8 +33,8 @@ public class MFDataAttachments {
     }
 
     public static PlayerMovementState getMovementState(LivingEntity entity) {
-        if (entity.hasData(MOVEMENT_STATE.get())) return entity.getData(MOVEMENT_STATE.get());
-        return PlayerMovementState.VANILLA;
+        if (entity.hasData(MOVEMENT_STATE.get())) return entity.getData(MOVEMENT_STATE.get()).getMovementState();
+        return PlayerMovementStateMachine.VANILLA.getMovementState();
     }
 
     // Might be useful later...

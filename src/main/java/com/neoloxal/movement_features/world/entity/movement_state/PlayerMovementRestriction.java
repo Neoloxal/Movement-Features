@@ -1,4 +1,4 @@
-package com.neoloxal.movement_features.world.entity;
+package com.neoloxal.movement_features.world.entity.movement_state;
 
 public class PlayerMovementRestriction {
     public static final PlayerMovementRestriction ALL = new PlayerMovementRestriction.Builder().build();

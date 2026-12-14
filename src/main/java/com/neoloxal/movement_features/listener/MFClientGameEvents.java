@@ -1,10 +1,10 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
-import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePayload;
-import com.neoloxal.movement_features.world.entity.PlayerMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
+import com.neoloxal.movement_features.world.entity.movement_state.state.PlayerMovementState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -25,26 +25,28 @@ public class MFClientGameEvents {
         ClientPacketListener connection = instance.getConnection();
         Options options = instance.options;
         if (player == null || connection == null) return;
-        if (!player.hasData(MFDataAttachments.MOVEMENT_STATE.get())) return;
-        PlayerMovementState currentMovementState = player.getData(MFDataAttachments.MOVEMENT_STATE.get());
+        PlayerMovementState currentMovementState = MFDataAttachments.getMovementState(player);
 
-        for (PlayerMovementState movementState : PlayerMovementState.values()) {
+        for (PlayerMovementStateMachine movementState : PlayerMovementStateMachine.values()) {
+            PlayerMovementState movementState1 = movementState.getMovementState();
             // Enter
-            if (movementState.getKeyMapping() != null) {
-                if (movementState.getKeyMapping().get().consumeClick()) {
-                    movementState.getPressReaction().run(player, currentMovementState, connection);
+            if (currentMovementState.getStateMachineState() != movementState) {
+                if (movementState1.getKeyMapping().isPresent()) {
+                    if (movementState1.getKeyMapping().get().get().consumeClick()) {
+                        movementState1.onKeyPressed(player, currentMovementState.getStateMachineState(), connection);
+                    }
                 }
             }
 
             // Exit
-            if (movementState.getExitType() != null) {
+            if (movementState1.getExitType() != null) {
                 ArrayList<Boolean> exitConditions = new ArrayList<>();
-                if (movementState.getExitType().exitFromCrouch()) exitConditions.add(options.keyShift.isDown());
-                if (movementState.getExitType().exitFromJump()) exitConditions.add(options.keyJump.isDown());
-                if (movementState.getExitType().hasExitKeyMapping()) exitConditions.add(movementState.getExitType().getExitKeyMapping().get().consumeClick());
+                if (movementState1.getExitType().exitFromCrouch()) exitConditions.add(options.keyShift.isDown());
+                if (movementState1.getExitType().exitFromJump()) exitConditions.add(options.keyJump.isDown() && player.getData(MFDataAttachments.JUMPS_LEFT.get()) > 0);
+                if (movementState1.getExitType().hasExitKeyMapping()) exitConditions.add(movementState1.getExitType().getExitKeyMapping().get().consumeClick());
                 for (boolean exit : exitConditions) {
                     if (exit) {
-                        connection.send(new ServerboundUpdateMovementStatePayload(PlayerMovementState.VANILLA));
+                        connection.send(new ServerboundUpdateMovementStatePayload(PlayerMovementStateMachine.VANILLA));
                         break;
                     }
                 }

@@ -1,6 +1,6 @@
 package com.neoloxal.movement_features.mixin;
 
-import com.neoloxal.movement_features.world.entity.PlayerMovementRestriction;
+import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.Input;

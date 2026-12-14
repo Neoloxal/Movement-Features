@@ -2,7 +2,7 @@ package com.neoloxal.movement_features.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.authlib.GameProfile;
-import com.neoloxal.movement_features.world.entity.PlayerMovementRestriction;
+import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
