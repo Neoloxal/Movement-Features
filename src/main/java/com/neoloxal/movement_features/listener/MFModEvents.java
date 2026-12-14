@@ -3,8 +3,8 @@ package com.neoloxal.movement_features.listener;
 import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.network.handler.MFClientPayloadHandler;
 import com.neoloxal.movement_features.network.handler.MFServerPayloadHandler;
-import com.neoloxal.movement_features.network.payload.ClientboundMovementStateSuccessPayload;
-import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePayload;
+import com.neoloxal.movement_features.network.payload.ClientboundMovementStateSuccessPacket;
+import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -29,14 +29,14 @@ public class MFModEvents {
         final PayloadRegistrar registrar = event.registrar("1");
 
         registrar.playToServer(
-                ServerboundUpdateMovementStatePayload.TYPE,
-                ServerboundUpdateMovementStatePayload.STREAM_CODEC,
+                ServerboundUpdateMovementStatePacket.TYPE,
+                ServerboundUpdateMovementStatePacket.STREAM_CODEC,
                 MFServerPayloadHandler::updateMovementStateHandler
         );
 
         registrar.playToClient(
-                ClientboundMovementStateSuccessPayload.TYPE,
-                ClientboundMovementStateSuccessPayload.STREAM_CODEC,
+                ClientboundMovementStateSuccessPacket.TYPE,
+                ClientboundMovementStateSuccessPacket.STREAM_CODEC,
                 MFClientPayloadHandler::movementStateSuccessHandler
         );
     }

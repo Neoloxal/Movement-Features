@@ -1,7 +1,7 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
-import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePayload;
+import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
@@ -34,7 +34,7 @@ public class MFGameEvents {
                 PlayerMovementState movementState1 = movementState.getMovementState();
                 if (currentState.getStateMachineState() == movementState) {
                     if (movementState1.getExitType().exitFromLanding()) {
-                        Minecraft.getInstance().getConnection().send(new ServerboundUpdateMovementStatePayload(PlayerMovementStateMachine.VANILLA));
+                        Minecraft.getInstance().getConnection().send(new ServerboundUpdateMovementStatePacket(PlayerMovementStateMachine.VANILLA));
                     }
                 }
             }

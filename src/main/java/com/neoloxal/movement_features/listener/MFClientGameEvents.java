@@ -1,7 +1,7 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
-import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePayload;
+import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.state.PlayerMovementState;
@@ -19,7 +19,7 @@ public class MFClientGameEvents {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static void onClientTick(ClientTickEvent.Pre event) {
         Minecraft instance = Minecraft.getInstance();
         Player player = instance.player;
         ClientPacketListener connection = instance.getConnection();
@@ -33,7 +33,7 @@ public class MFClientGameEvents {
             if (currentMovementState.getStateMachineState() != movementState) {
                 if (movementState1.getKeyMapping().isPresent()) {
                     if (movementState1.getKeyMapping().get().get().consumeClick()) {
-                        movementState1.onKeyPressed(player, currentMovementState.getStateMachineState(), connection);
+                        movementState1.onKeyPressed(player, currentMovementState.getStateMachineState());
                     }
                 }
             }
@@ -46,7 +46,7 @@ public class MFClientGameEvents {
                 if (movementState1.getExitType().hasExitKeyMapping()) exitConditions.add(movementState1.getExitType().getExitKeyMapping().get().consumeClick());
                 for (boolean exit : exitConditions) {
                     if (exit) {
-                        connection.send(new ServerboundUpdateMovementStatePayload(PlayerMovementStateMachine.VANILLA));
+                        connection.send(new ServerboundUpdateMovementStatePacket(PlayerMovementStateMachine.VANILLA));
                         break;
                     }
                 }

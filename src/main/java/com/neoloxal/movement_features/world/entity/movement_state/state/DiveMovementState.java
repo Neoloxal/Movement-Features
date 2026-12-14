@@ -1,13 +1,13 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state;
 
+import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
@@ -17,15 +17,16 @@ import net.neoforged.neoforge.common.util.Lazy;
 import java.util.Optional;
 
 public class DiveMovementState extends PlayerMovementState {
-    private final Optional<EntityDimensions> entityDimensions = Optional.of(EntityDimensions.scalable(0.6F, 0.6F).withEyeHeight(0.4F));
-    private final PlayerMovementRestriction movementRestriction = new PlayerMovementRestriction.Builder(PlayerMovementRestriction.NONE)
+    private static final Optional<EntityDimensions> ENTITY_DIMENSIONS = Optional.of(EntityDimensions.scalable(0.6F, 0.6F).withEyeHeight(0.4F));
+    private static final PlayerMovementRestriction MOVEMENT_RESTRICTION = new PlayerMovementRestriction.Builder(PlayerMovementRestriction.NONE)
             .setJump(true)
             .build();
-    private final PlayerMovementStateExitType exitType = new PlayerMovementStateExitType.Builder()
+    private static final PlayerMovementStateExitType EXIT_TYPE = new PlayerMovementStateExitType.Builder()
             .setJump(true)
             .setLanding(true)
             .build();
-    private final Optional<Lazy<KeyMapping>> keyMapping = Optional.of(MFKeyMappings.DIVE);
+    private static final Optional<Lazy<KeyMapping>> KEY_MAPPING = Optional.of(MFKeyMappings.DIVE);
+    private static final ResourceLocation ANIMATION_ID = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "dive");
 
     @Override
     public PlayerMovementStateMachine getStateMachineState() {
@@ -34,8 +35,8 @@ public class DiveMovementState extends PlayerMovementState {
 
     @Override
     public void enterState(Player player) {
-        Vec3 deltaMovement = player.getForward().scale(1);
-        deltaMovement.add(0, .75, 0);
+        Vec3 deltaMovement = player.getForward().scale(player.isSprinting() ? 1.1 : 0.9);
+        deltaMovement = new Vec3(deltaMovement.x(), 0.4, deltaMovement.z());
         player.addDeltaMovement(deltaMovement);
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(player.getId(), deltaMovement));
@@ -43,29 +44,34 @@ public class DiveMovementState extends PlayerMovementState {
     }
 
     @Override
-    public Optional<Lazy<KeyMapping>> getKeyMapping() {
-        return keyMapping;
+    public void clientEnterState(Player player) {
+        PlayerMovementStateUtil.getAnimationController(player).triggerAnimation(ANIMATION_ID);
     }
 
     @Override
-    public void onKeyPressed(Player player, PlayerMovementStateMachine movementState, ClientPacketListener connection) {
+    public Optional<Lazy<KeyMapping>> getKeyMapping() {
+        return KEY_MAPPING;
+    }
+
+    @Override
+    public void onKeyPressed(Player player, PlayerMovementStateMachine movementState) {
         if (!player.onGround()) {
-            sendStatePayload(connection);
+            sendStatePayload();
         }
     }
 
     @Override
     public Optional<EntityDimensions> getEntityDimensions() {
-        return entityDimensions;
+        return ENTITY_DIMENSIONS;
     }
 
     @Override
     public PlayerMovementRestriction getMovementRestriction() {
-        return movementRestriction;
+        return MOVEMENT_RESTRICTION;
     }
 
     @Override
     public PlayerMovementStateExitType getExitType() {
-        return exitType;
+        return EXIT_TYPE;
     }
 }

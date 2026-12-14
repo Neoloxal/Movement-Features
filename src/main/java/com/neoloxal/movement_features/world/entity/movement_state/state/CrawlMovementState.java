@@ -34,9 +34,9 @@ public class CrawlMovementState extends PlayerMovementState {
     }
 
     @Override
-    public void onKeyPressed(Player player, PlayerMovementStateMachine movementState, ClientPacketListener connection) {
+    public void onKeyPressed(Player player, PlayerMovementStateMachine movementState) {
         if (player.onGround()) {
-            sendStatePayload(connection);
+            sendStatePayload();
         }
     }
 }
