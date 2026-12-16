@@ -1,6 +1,5 @@
 package com.neoloxal.movement_features.network.payload;
 
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import io.netty.buffer.ByteBuf;

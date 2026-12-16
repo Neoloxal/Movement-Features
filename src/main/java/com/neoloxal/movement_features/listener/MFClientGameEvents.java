@@ -4,7 +4,8 @@ import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
-import com.neoloxal.movement_features.world.entity.movement_state.state.PlayerMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.state.VanillaMovementState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -25,10 +26,10 @@ public class MFClientGameEvents {
         ClientPacketListener connection = instance.getConnection();
         Options options = instance.options;
         if (player == null || connection == null) return;
-        PlayerMovementState currentMovementState = MFDataAttachments.getMovementState(player);
+        AbstractPlayerMovementState currentMovementState = MFDataAttachments.getMovementState(player);
 
         for (PlayerMovementStateMachine movementState : PlayerMovementStateMachine.values()) {
-            PlayerMovementState movementState1 = movementState.getMovementState();
+            AbstractPlayerMovementState movementState1 = movementState.getMovementState();
             // Enter
             if (currentMovementState.getStateMachineState() != movementState) {
                 if (movementState1.getKeyMapping().isPresent()) {

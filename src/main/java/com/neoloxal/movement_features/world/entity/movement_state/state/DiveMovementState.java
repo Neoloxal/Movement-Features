@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.util.Lazy;
 
 import java.util.Optional;
 
-public class DiveMovementState extends PlayerMovementState {
+public class DiveMovementState extends AbstractPlayerMovementState {
     private static final Optional<EntityDimensions> ENTITY_DIMENSIONS = Optional.of(EntityDimensions.scalable(0.6F, 0.6F).withEyeHeight(0.4F));
     private static final PlayerMovementRestriction MOVEMENT_RESTRICTION = new PlayerMovementRestriction.Builder(PlayerMovementRestriction.NONE)
             .setJump(true)

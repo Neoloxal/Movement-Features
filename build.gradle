@@ -42,6 +42,16 @@ neoForge {
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            programArguments.addAll '--username', 'neo', '--uuid', '00000000-0000-0000-0000-000000000001'
+        }
+
+        clientPlayerTwo {
+            client()
+            gameDirectory = project.file('runs/client_player_two')
+
+            // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            programArguments.addAll '--username', 'evil_neo', '--uuid', '00000000-0000-0000-0000-000000000002'
         }
 
         server {

@@ -73,7 +73,7 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependancies."${mod_id}"]]
-modId = "playeranimator"
+modId = "player_animaton_library"
 type = "required"
 version_range = "[1.1.6,)"
 ordering = "NONE"

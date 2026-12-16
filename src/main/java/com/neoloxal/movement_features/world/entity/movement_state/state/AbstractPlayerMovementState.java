@@ -1,6 +1,5 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state;
 
-import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
@@ -11,10 +10,8 @@ import net.neoforged.neoforge.common.util.Lazy;
 
 import java.util.Optional;
 
-public class PlayerMovementState {
-    public PlayerMovementStateMachine getStateMachineState() {
-        return PlayerMovementStateMachine.VANILLA;
-    }
+public abstract class AbstractPlayerMovementState {
+    public abstract PlayerMovementStateMachine getStateMachineState();
 
     public void enterState(Player player) {}
 
@@ -28,23 +25,15 @@ public class PlayerMovementState {
         return Optional.empty();
     }
 
-    public void onKeyPressed(Player player, PlayerMovementStateMachine movementState) {
-        this.sendStatePayload();
-    }
+    public void onKeyPressed(Player player, PlayerMovementStateMachine playerMovementStateMachine) {this.sendStatePayload();}
 
-    public PlayerMovementStateExitType getExitType() {
-        return PlayerMovementStateExitType.OTHER;
-    }
+    public abstract PlayerMovementStateExitType getExitType();
 
-    public PlayerMovementRestriction getMovementRestriction() {
-        return PlayerMovementRestriction.ALL;
-    }
+    public abstract PlayerMovementRestriction getMovementRestriction();
 
-    public Optional<EntityDimensions> getEntityDimensions() {
-        return Optional.empty();
-    }
+    public abstract Optional<EntityDimensions> getEntityDimensions();
 
-    protected void sendStatePayload() {
+    protected final void sendStatePayload() {
         PlayerMovementStateUtil.sendStatePayload(this);
     }
 }
