@@ -39,6 +39,15 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
+    public void tick(Player player) {
+        float exhaustion = 0.35f;
+        if (isSinglePlayer(player.level())) {
+            exhaustion *= 1 / timeScale;
+        }
+        player.causeFoodExhaustion(exhaustion);
+    }
+
+    @Override
     public void exitState(Player player) {
         if (isSinglePlayer(player.level())) {
             TickRateManager manager = player.level().tickRateManager();

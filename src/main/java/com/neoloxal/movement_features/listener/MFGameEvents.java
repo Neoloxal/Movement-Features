@@ -22,8 +22,10 @@ public class MFGameEvents {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         AbstractPlayerMovementState movementState = MFDataAttachments.getMovementState(player);
-        if (player.level().isClientSide() && player.onGround()) {
-            player.setData(MFDataAttachments.JUMPS_LEFT, (int) player.getAttribute(MFAttributes.JUMPS).getValue());
+        if (player.level().isClientSide()) {
+            if (player.onGround()) {
+                player.setData(MFDataAttachments.JUMPS_LEFT, (int) player.getAttribute(MFAttributes.JUMPS).getValue());
+            }
             movementState.clientTick(player);
         } else {
             movementState.tick(player);
