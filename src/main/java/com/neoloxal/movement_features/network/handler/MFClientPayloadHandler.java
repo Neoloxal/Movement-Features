@@ -2,7 +2,9 @@ package com.neoloxal.movement_features.network.handler;
 
 import com.neoloxal.movement_features.network.payload.ClientboundMovementStateSuccessPacket;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
-import com.neoloxal.movement_features.world.entity.movement_state.state.PlayerMovementStateUtil;
+import com.neoloxal.movement_features.util.PlayerMovementStateUtil;
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
@@ -12,7 +14,9 @@ public class MFClientPayloadHandler {
         context.enqueueWork(() -> {
             Player player = Minecraft.getInstance().level.getPlayerByUUID(payload.player());
             if (player != null && MFDataAttachments.getMovementStateMachine(player) == payload.newState()) {
-                PlayerMovementStateUtil.getAnimationController(player).stop();
+                PlayerAnimationController controller = PlayerMovementStateUtil.getAnimationController(player);
+                controller.stop();
+                controller.setFirstPersonMode(FirstPersonMode.VANILLA);
                 payload.oldState().getMovementState().clientExitState(player);
                 payload.newState().getMovementState().clientEnterState(player);
                 player.refreshDimensions();

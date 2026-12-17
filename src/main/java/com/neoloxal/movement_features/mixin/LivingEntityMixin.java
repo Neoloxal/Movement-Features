@@ -1,13 +1,17 @@
 package com.neoloxal.movement_features.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
+import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
+import com.neoloxal.movement_features.world.entity.movement_state.state.BulletTimeMovementState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity {
@@ -25,5 +29,58 @@ public abstract class LivingEntityMixin extends Entity {
     )
     private boolean aiStepMixin(boolean original) {
         return this.getData(MFDataAttachments.JUMPS_LEFT) > 0;
+    }
+
+    @ModifyReturnValue(
+            method = "getDefaultGravity",
+            at = @At("RETURN")
+    )
+    private double getDefaultGravityMixin(double original) {
+        if (BulletTimeMovementState.isSinglePlayer(level())) return original;
+        if (MFDataAttachments.getMovementStateMachine((LivingEntity) (Object) this) == PlayerMovementStateMachine.BULLET_TIME) {
+            return original * Math.pow(((BulletTimeMovementState) PlayerMovementStateMachine.BULLET_TIME.getMovementState()).timeScale, 2);
+        }
+        return original;
+    }
+
+    @ModifyReturnValue(
+            method = "getFlyingSpeed",
+            at = @At("RETURN")
+    )
+    private float getFlyingSpeedMixin(float original) {
+        if (BulletTimeMovementState.isSinglePlayer(level())) return original;
+        if (MFDataAttachments.getMovementStateMachine((LivingEntity) (Object) this) == PlayerMovementStateMachine.BULLET_TIME) {
+            return (float) (original * Math.pow(((BulletTimeMovementState) PlayerMovementStateMachine.BULLET_TIME.getMovementState()).timeScale, 2));
+        }
+        return original;
+    }
+
+    @ModifyVariable(
+            method = "travel",
+            at = @At("STORE"),
+            ordinal = 1
+    )
+    private float lowerHorizontalDrag(float original) {
+        if (BulletTimeMovementState.isSinglePlayer(level())) return original;
+        if (MFDataAttachments.getMovementStateMachine((LivingEntity) (Object) this) == PlayerMovementStateMachine.BULLET_TIME) {
+            return (float) (Math.pow(original, ((BulletTimeMovementState) PlayerMovementStateMachine.BULLET_TIME.getMovementState()).timeScale));
+        }
+        return original;
+    }
+
+    @ModifyExpressionValue(
+            method = "travel",
+            at = @At(
+                    value = "CONSTANT",
+                    args = "doubleValue=0.9800000190734863",
+                    ordinal = 1
+            )
+    )
+    private double lowerVerticalDrag(double original) {
+        if (BulletTimeMovementState.isSinglePlayer(level())) return original;
+        if (MFDataAttachments.getMovementStateMachine((LivingEntity) (Object) this) == PlayerMovementStateMachine.BULLET_TIME) {
+            return Math.pow(original, ((BulletTimeMovementState) PlayerMovementStateMachine.BULLET_TIME.getMovementState()).timeScale);
+        }
+        return original;
     }
 }

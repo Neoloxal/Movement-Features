@@ -2,9 +2,13 @@ package com.neoloxal.movement_features.world.entity.movement_state.state;
 
 import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
+import com.neoloxal.movement_features.util.PlayerMovementStateUtil;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -45,7 +49,9 @@ public class DiveMovementState extends AbstractPlayerMovementState {
 
     @Override
     public void clientEnterState(Player player) {
-        PlayerMovementStateUtil.getAnimationController(player).triggerAnimation(ANIMATION_ID);
+        PlayerAnimationController controller = PlayerMovementStateUtil.getAnimationController(player);
+        controller.triggerAnimation(ANIMATION_ID);
+        controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
     }
 
     @Override
@@ -56,7 +62,7 @@ public class DiveMovementState extends AbstractPlayerMovementState {
     @Override
     public void onKeyPressed(Player player, PlayerMovementStateMachine movementState) {
         if (!player.onGround()) {
-            sendStatePayload();
+            sendStatePayload(player);
         }
     }
 

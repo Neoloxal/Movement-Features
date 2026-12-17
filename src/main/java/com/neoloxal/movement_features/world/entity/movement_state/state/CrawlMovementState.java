@@ -47,7 +47,7 @@ public class CrawlMovementState extends AbstractPlayerMovementState {
     @Override
     public void onKeyPressed(Player player, PlayerMovementStateMachine movementState) {
         if (player.onGround()) {
-            sendStatePayload();
+            sendStatePayload(player);
         }
     }
 }

@@ -1,17 +1,19 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
-import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
+import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.client.gui.MovementStateGuiLayer;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
-import com.neoloxal.movement_features.world.entity.movement_state.state.VanillaMovementState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -38,18 +40,18 @@ public class MFClientGameEvents {
                     }
                 }
             }
+        }
 
-            // Exit
-            if (movementState1.getExitType() != null) {
-                ArrayList<Boolean> exitConditions = new ArrayList<>();
-                if (movementState1.getExitType().exitFromCrouch()) exitConditions.add(options.keyShift.isDown());
-                if (movementState1.getExitType().exitFromJump()) exitConditions.add(options.keyJump.isDown() && player.getData(MFDataAttachments.JUMPS_LEFT.get()) > 0);
-                if (movementState1.getExitType().hasExitKeyMapping()) exitConditions.add(movementState1.getExitType().getExitKeyMapping().get().consumeClick());
-                for (boolean exit : exitConditions) {
-                    if (exit) {
-                        connection.send(new ServerboundUpdateMovementStatePacket(PlayerMovementStateMachine.VANILLA));
-                        break;
-                    }
+        // Exit
+        if (currentMovementState.getExitType() != null) {
+            ArrayList<Boolean> exitConditions = new ArrayList<>();
+            if (currentMovementState.getExitType().exitFromCrouch()) exitConditions.add(options.keyShift.isDown());
+            if (currentMovementState.getExitType().exitFromJump()) exitConditions.add(options.keyJump.isDown() && player.getData(MFDataAttachments.JUMPS_LEFT.get()) > 0);
+            if (currentMovementState.getExitType().hasExitKeyMapping()) exitConditions.add(currentMovementState.getExitType().getExitKeyMapping().get().consumeClick());
+            for (boolean exit : exitConditions) {
+                if (exit) {
+                    PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
+                    break;
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state;
 
+import com.neoloxal.movement_features.util.PlayerMovementStateUtil;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
@@ -17,6 +18,10 @@ public abstract class AbstractPlayerMovementState {
 
     public void clientEnterState(Player player) {}
 
+    public void tick(Player player) {}
+
+    public void clientTick(Player player) {}
+
     public void exitState(Player player) {}
 
     public void clientExitState(Player player) {}
@@ -25,7 +30,7 @@ public abstract class AbstractPlayerMovementState {
         return Optional.empty();
     }
 
-    public void onKeyPressed(Player player, PlayerMovementStateMachine playerMovementStateMachine) {this.sendStatePayload();}
+    public void onKeyPressed(Player player, PlayerMovementStateMachine playerMovementStateMachine) {this.sendStatePayload(player);}
 
     public abstract PlayerMovementStateExitType getExitType();
 
@@ -33,7 +38,7 @@ public abstract class AbstractPlayerMovementState {
 
     public abstract Optional<EntityDimensions> getEntityDimensions();
 
-    protected final void sendStatePayload() {
-        PlayerMovementStateUtil.sendStatePayload(this);
+    protected final void sendStatePayload(Player player) {
+        PlayerMovementStateUtil.sendStatePayload(player, this);
     }
 }
