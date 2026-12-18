@@ -51,7 +51,11 @@ public class DiveMovementState extends AbstractPlayerMovementState {
     public void clientEnterState(Player player) {
         PlayerAnimationController controller = PlayerMovementStateUtil.getAnimationController(player);
         controller.triggerAnimation(ANIMATION_ID);
+        controller.setFirstPersonConfiguration(new FirstPersonConfiguration()
+                .setShowLeftArm(true)
+                .setShowRightArm(true));
         controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+        controller.setFirstPersonFollowsCamera(true);
     }
 
     @Override

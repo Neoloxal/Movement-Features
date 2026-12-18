@@ -16,7 +16,7 @@ public class MFClientPayloadHandler {
             if (player != null && MFDataAttachments.getMovementStateMachine(player) == payload.newState()) {
                 PlayerAnimationController controller = PlayerMovementStateUtil.getAnimationController(player);
                 controller.stop();
-                controller.setFirstPersonMode(FirstPersonMode.VANILLA);
+                controller.setFirstPersonMode(FirstPersonMode.NONE);
                 payload.oldState().getMovementState().clientExitState(player);
                 payload.newState().getMovementState().clientEnterState(player);
                 player.refreshDimensions();
