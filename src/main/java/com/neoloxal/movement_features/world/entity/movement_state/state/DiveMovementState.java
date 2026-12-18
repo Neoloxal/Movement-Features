@@ -76,6 +76,11 @@ public class DiveMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
+    public boolean canBonk() {
+        return true;
+    }
+
+    @Override
     public PlayerMovementRestriction getMovementRestriction() {
         return MOVEMENT_RESTRICTION;
     }

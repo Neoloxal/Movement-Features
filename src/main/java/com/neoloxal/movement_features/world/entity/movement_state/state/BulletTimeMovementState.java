@@ -83,6 +83,11 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
         return Optional.empty();
     }
 
+    @Override
+    public boolean canBonk() {
+        return false;
+    }
+
     public static boolean isSinglePlayer(Level level) {
         if (level instanceof ServerLevel serverLevel) {
             return !serverLevel.getServer().isPublished();

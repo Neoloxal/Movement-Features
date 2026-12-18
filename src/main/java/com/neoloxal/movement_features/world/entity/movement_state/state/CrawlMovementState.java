@@ -40,6 +40,11 @@ public class CrawlMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
+    public boolean canBonk() {
+        return false;
+    }
+
+    @Override
     public Optional<Lazy<KeyMapping>> getKeyMapping() {
         return keyMapping;
     }

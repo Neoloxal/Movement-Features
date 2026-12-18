@@ -38,6 +38,8 @@ public abstract class AbstractPlayerMovementState {
 
     public abstract Optional<EntityDimensions> getEntityDimensions();
 
+    public abstract boolean canBonk();
+
     protected final void sendStatePayload(Player player) {
         PlayerMovementStateUtil.sendStatePayload(player, this);
     }
