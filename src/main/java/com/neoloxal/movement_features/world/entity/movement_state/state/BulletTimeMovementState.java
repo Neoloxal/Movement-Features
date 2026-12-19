@@ -2,7 +2,7 @@ package com.neoloxal.movement_features.world.entity.movement_state.state;
 
 import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
-import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
+import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.TickRateManager;
@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Optional;
 
 public class BulletTimeMovementState extends AbstractPlayerMovementState {
-    private final PlayerMovementStateExitType exitType = new PlayerMovementStateExitType.Builder().setLanding(true).build();
+    private final MovementStateExitType exitType = new MovementStateExitType.Builder().setLanding(true).build();
     public final float timeScale = 0.5f;
 
     private float normalTickRate = 20;
@@ -69,7 +69,7 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
-    public PlayerMovementStateExitType getExitType() {
+    public MovementStateExitType getExitType() {
         return exitType;
     }
 

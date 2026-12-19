@@ -2,6 +2,7 @@ package com.neoloxal.movement_features.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.movement_state.state.BulletTimeMovementState;
@@ -9,9 +10,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin extends Entity {
@@ -82,5 +86,11 @@ public abstract class LivingEntityMixin extends Entity {
             return Math.pow(original, ((BulletTimeMovementState) PlayerMovementStateMachine.BULLET_TIME.getMovementState()).timeScale);
         }
         return original;
+    }
+
+    @Inject(method = "travel", at = @At("RETURN"))
+    private void addExtraVelocity(Vec3 travelVector, CallbackInfo ci) {
+        DirectionalVelocityHolder velocityHolder = getData(MFDataAttachments.EXTRA_VELOCITY.get());
+        setDeltaMovement(getDeltaMovement().add(velocityHolder.getVec3()));
     }
 }

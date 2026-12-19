@@ -17,6 +17,7 @@ public class MFClientModEvents {
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(MFKeyMappings.CRAWL.get());
         event.register(MFKeyMappings.DIVE.get());
+        event.register(MFKeyMappings.SLIDE.get());
     }
 
     @SubscribeEvent

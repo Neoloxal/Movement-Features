@@ -1,4 +1,5 @@
 {
   "key.movement_features.crawl": "Crawl",
-  "key.movement_features.dive": "Dive"
+  "key.movement_features.dive": "Dive",
+  "key.movement_features.slide": "Slide"
 }

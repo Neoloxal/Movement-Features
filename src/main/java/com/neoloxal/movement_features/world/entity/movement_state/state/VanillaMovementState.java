@@ -1,7 +1,7 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state;
 
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
-import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
+import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import net.minecraft.world.entity.EntityDimensions;
 
@@ -14,8 +14,8 @@ public class VanillaMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
-    public PlayerMovementStateExitType getExitType() {
-        return PlayerMovementStateExitType.OTHER;
+    public MovementStateExitType getExitType() {
+        return MovementStateExitType.OTHER;
     }
 
     @Override

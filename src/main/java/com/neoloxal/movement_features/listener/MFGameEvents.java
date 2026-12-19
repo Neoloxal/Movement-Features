@@ -12,6 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slf4j.Logger;
 
@@ -27,8 +28,16 @@ public class MFGameEvents {
                 player.setData(MFDataAttachments.JUMPS_LEFT, (int) player.getAttribute(MFAttributes.JUMPS).getValue());
             }
             movementState.clientTick(player);
+
+            if (player.hasData(MFDataAttachments.EXTRA_VELOCITY.get()) && player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() > 0) {
+                player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).tick());
+            }
         } else {
             movementState.tick(player);
+
+            if (player.hasData(MFDataAttachments.INVULNERABILITY_TICKS.get()) && player.getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) > 0) {
+                player.setData(MFDataAttachments.INVULNERABILITY_TICKS.get(), player.getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) - 1);
+            }
         }
     }
 
@@ -76,6 +85,13 @@ public class MFGameEvents {
             if (MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.BULLET_TIME) {
                 PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onDamageTaken(LivingIncomingDamageEvent event) {
+        if (event.getEntity().getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) > 0) {
+            event.setAmount(0);
         }
     }
 }

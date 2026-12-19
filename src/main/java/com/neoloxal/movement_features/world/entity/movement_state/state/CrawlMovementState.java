@@ -2,7 +2,7 @@ package com.neoloxal.movement_features.world.entity.movement_state.state;
 
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
-import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
+import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.EntityDimensions;
@@ -12,7 +12,7 @@ import net.neoforged.neoforge.common.util.Lazy;
 import java.util.Optional;
 
 public class CrawlMovementState extends AbstractPlayerMovementState {
-    private final PlayerMovementStateExitType exitType = new PlayerMovementStateExitType.Builder()
+    private final MovementStateExitType exitType = new MovementStateExitType.Builder()
             .setJump(true)
             .setCrouch(true)
             .setKeyMapping(MFKeyMappings.CRAWL)
@@ -25,7 +25,7 @@ public class CrawlMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
-    public PlayerMovementStateExitType getExitType() {
+    public MovementStateExitType getExitType() {
         return exitType;
     }
 

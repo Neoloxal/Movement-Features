@@ -2,7 +2,7 @@ package com.neoloxal.movement_features.world.entity.movement_state.state;
 
 import com.neoloxal.movement_features.util.PlayerMovementStateUtil;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
-import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
+import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.entity.EntityDimensions;
@@ -32,7 +32,7 @@ public abstract class AbstractPlayerMovementState {
 
     public void onKeyPressed(Player player, PlayerMovementStateMachine playerMovementStateMachine) {this.sendStatePayload(player);}
 
-    public abstract PlayerMovementStateExitType getExitType();
+    public abstract MovementStateExitType getExitType();
 
     public abstract PlayerMovementRestriction getMovementRestriction();
 

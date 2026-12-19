@@ -2,9 +2,9 @@ package com.neoloxal.movement_features.world.entity.attachment;
 
 import com.mojang.serialization.Codec;
 import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
-import com.neoloxal.movement_features.world.entity.movement_state.state.VanillaMovementState;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.IEventBus;
@@ -27,6 +27,14 @@ public class MFDataAttachments {
                     .serialize(PlayerMovementStateMachine.CODEC)
                     .sync(PlayerMovementStateMachine.STREAM_CODEC)
                     .build()
+    );
+
+    public static final Supplier<AttachmentType<DirectionalVelocityHolder>> EXTRA_VELOCITY = ATTACHMENT_TYPES.register(
+            "extra_velocity", () -> AttachmentType.builder(() -> DirectionalVelocityHolder.NONE).build()
+    );
+
+    public static final Supplier<AttachmentType<Integer>> INVULNERABILITY_TICKS = ATTACHMENT_TYPES.register(
+            "invulnerability_ticks", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
     );
 
     public static void register(IEventBus eventBus) {

@@ -5,15 +5,15 @@ import net.neoforged.neoforge.common.util.Lazy;
 
 import java.util.Optional;
 
-public class PlayerMovementStateExitType {
-    public static final PlayerMovementStateExitType OTHER = new PlayerMovementStateExitType(false, false, false, Optional.empty());
+public class MovementStateExitType {
+    public static final MovementStateExitType OTHER = new MovementStateExitType(false, false, false, Optional.empty());
 
     private final boolean crouch;
     private final boolean jump;
     private final boolean landing;
     private final Optional<Lazy<KeyMapping>> keyMapping;
 
-    private PlayerMovementStateExitType(boolean crouch, boolean jump, boolean landing, Optional<Lazy<KeyMapping>> keyMapping) {
+    private MovementStateExitType(boolean crouch, boolean jump, boolean landing, Optional<Lazy<KeyMapping>> keyMapping) {
         this.crouch = crouch;
         this.jump = jump;
         this.landing = landing;
@@ -48,28 +48,28 @@ public class PlayerMovementStateExitType {
 
         public Builder() {}
 
-        public PlayerMovementStateExitType.Builder setCrouch(boolean exitFromCrouch) {
+        public MovementStateExitType.Builder setCrouch(boolean exitFromCrouch) {
             this.crouch = exitFromCrouch;
             return this;
         }
 
-        public PlayerMovementStateExitType.Builder setJump(boolean exitFromJump) {
+        public MovementStateExitType.Builder setJump(boolean exitFromJump) {
             this.jump = exitFromJump;
             return this;
         }
 
-        public PlayerMovementStateExitType.Builder setLanding(boolean exitFromLanding) {
+        public MovementStateExitType.Builder setLanding(boolean exitFromLanding) {
             this.landing = exitFromLanding;
             return this;
         }
 
-        public PlayerMovementStateExitType.Builder setKeyMapping(Lazy<KeyMapping> keyMapping) {
+        public MovementStateExitType.Builder setKeyMapping(Lazy<KeyMapping> keyMapping) {
             this.keyMapping = Optional.of(keyMapping);
             return this;
         }
 
-        public PlayerMovementStateExitType build() {
-            return new PlayerMovementStateExitType(this.crouch, this.jump, this.landing, this.keyMapping);
+        public MovementStateExitType build() {
+            return new MovementStateExitType(this.crouch, this.jump, this.landing, this.keyMapping);
         }
     }
 }

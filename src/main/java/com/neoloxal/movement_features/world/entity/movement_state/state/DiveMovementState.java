@@ -4,7 +4,7 @@ import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.util.PlayerMovementStateUtil;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
-import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateExitType;
+import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
@@ -25,7 +25,7 @@ public class DiveMovementState extends AbstractPlayerMovementState {
     private static final PlayerMovementRestriction MOVEMENT_RESTRICTION = new PlayerMovementRestriction.Builder(PlayerMovementRestriction.NONE)
             .setJump(true)
             .build();
-    private static final PlayerMovementStateExitType EXIT_TYPE = new PlayerMovementStateExitType.Builder()
+    private static final MovementStateExitType EXIT_TYPE = new MovementStateExitType.Builder()
             .setJump(true)
             .setLanding(true)
             .build();
@@ -86,7 +86,7 @@ public class DiveMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
-    public PlayerMovementStateExitType getExitType() {
+    public MovementStateExitType getExitType() {
         return EXIT_TYPE;
     }
 }

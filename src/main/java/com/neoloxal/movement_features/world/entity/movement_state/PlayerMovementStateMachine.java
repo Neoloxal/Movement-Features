@@ -16,6 +16,7 @@ public enum PlayerMovementStateMachine implements IExtensibleEnum {
     VANILLA(new VanillaMovementState()),
     CRAWL(new CrawlMovementState()),
     DIVE(new DiveMovementState()),
+    SLIDE(new SlideMovementState()),
     BULLET_TIME(new BulletTimeMovementState());
 
     public static final IntFunction<PlayerMovementStateMachine> BY_ID = ByIdMap.continuous(PlayerMovementStateMachine::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);

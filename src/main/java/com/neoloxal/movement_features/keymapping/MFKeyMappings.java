@@ -10,16 +10,23 @@ public class MFKeyMappings {
             "key.movement_features.crawl",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_C,
-            KeyMapping.CATEGORY_GAMEPLAY
+            KeyMapping.CATEGORY_MOVEMENT
     );
     public static final Lazy<KeyMapping> CRAWL = Lazy.of(() -> CRAWL_KEY_MAPPING);
     private static final KeyMapping DIVE_KEY_MAPPING = new KeyMapping(
             "key.movement_features.dive",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_R,
-            KeyMapping.CATEGORY_GAMEPLAY
+            KeyMapping.CATEGORY_MOVEMENT
     );
     public static final Lazy<KeyMapping> DIVE = Lazy.of(() -> DIVE_KEY_MAPPING);
+    private static final KeyMapping SLIDE_KEY_MAPPING = new KeyMapping(
+            "key.movement_features.slide",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_X,
+            KeyMapping.CATEGORY_MOVEMENT
+    );
+    public static final Lazy<KeyMapping> SLIDE = Lazy.of(() -> SLIDE_KEY_MAPPING);
 
     public static void register() {}
 }
