@@ -1,6 +1,5 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state;
 
-import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
@@ -35,6 +34,7 @@ public class SlideMovementState extends AbstractPlayerMovementState {
     @Override
     public void clientEnterState(Player player) {
         player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), new DirectionalVelocityHolder(0.8, player.getViewYRot(1), 0, 0.8));
+
         PlayerAnimationController controller = PlayerMovementStateUtil.getAnimationController(player);
         controller.triggerAnimation(ANIMATION_ID);
         controller.setFirstPersonConfiguration(new FirstPersonConfiguration()
@@ -88,6 +88,8 @@ public class SlideMovementState extends AbstractPlayerMovementState {
     public void onKeyPressed(Player player, PlayerMovementStateMachine movementState) {
         if (player.onGround()) {
             sendStatePayload(player);
+        } else {
+            player.setData(MFDataAttachments.SLIDE_BUFFER.get(), 10);
         }
     }
 

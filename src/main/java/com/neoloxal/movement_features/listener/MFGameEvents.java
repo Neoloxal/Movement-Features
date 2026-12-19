@@ -32,6 +32,10 @@ public class MFGameEvents {
             if (player.hasData(MFDataAttachments.EXTRA_VELOCITY.get()) && player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() > 0) {
                 player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).tick());
             }
+
+            if (player.hasData(MFDataAttachments.SLIDE_BUFFER.get()) && player.getData(MFDataAttachments.SLIDE_BUFFER.get()) > 0) {
+                player.setData(MFDataAttachments.SLIDE_BUFFER.get(), player.getData(MFDataAttachments.SLIDE_BUFFER.get()) - 1);
+            }
         } else {
             movementState.tick(player);
 
@@ -44,13 +48,23 @@ public class MFGameEvents {
     @SubscribeEvent
     public static void onPlayerLand(LivingFallEvent event) {
         LivingEntity entity = event.getEntity();
-        if (entity instanceof ServerPlayer player) {
-            AbstractPlayerMovementState currentState = MFDataAttachments.getMovementState(entity);
-            for (PlayerMovementStateMachine movementState : PlayerMovementStateMachine.values()) {
-                AbstractPlayerMovementState movementState1 = movementState.getMovementState();
-                if (currentState.getStateMachineState() == movementState) {
-                    if (movementState1.getExitType().exitFromLanding()) {
-                        PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
+        if (entity instanceof Player player) {
+            if (player instanceof ServerPlayer) {
+                AbstractPlayerMovementState currentState = MFDataAttachments.getMovementState(entity);
+                for (PlayerMovementStateMachine movementState : PlayerMovementStateMachine.values()) {
+                    AbstractPlayerMovementState movementState1 = movementState.getMovementState();
+                    if (currentState.getStateMachineState() == movementState) {
+                        if (movementState1.getExitType().exitFromLanding()) {
+                            PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
+                        }
+                    }
+                }
+            } else {
+                if (player.getData(MFDataAttachments.SLIDE_BUFFER) > 0 &&
+                        (event.getDistance() > 5 || MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.DIVE)) {
+                    if (MFDataAttachments.getMovementStateMachine(player) != PlayerMovementStateMachine.SLIDE) {
+                        PlayerMovementStateMachine.ROLL.setAsMovementState(player, false);
+                        event.setDamageMultiplier(0.5f);
                     }
                 }
             }

@@ -37,6 +37,10 @@ public class MFDataAttachments {
             "invulnerability_ticks", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
     );
 
+    public static final Supplier<AttachmentType<Integer>> SLIDE_BUFFER = ATTACHMENT_TYPES.register(
+            "slide_buffer", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
+    );
+
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);
     }

@@ -1,20 +1,21 @@
 package com.neoloxal.movement_features.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
+import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import dev.leo.sableplayerragdoll.api.DespawnCondition;
 import dev.leo.sableplayerragdoll.api.RagdollAPI;
 import dev.leo.sableplayerragdoll.api.RagdollLaunchOptions;
+import dev.leo.sableplayerragdoll.neoforge.network.RagdollTriggerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -44,15 +45,18 @@ public abstract class EntityMixin {
         return null;
     }
 
+    @Shadow
+    public int invulnerableTime;
+
     @Inject(
             method = "collide",
             at = @At("RETURN"),
             cancellable = true
     )
     private void collideMixin(Vec3 vec, CallbackInfoReturnable<Vec3> cir,
-                              @Local(ordinal = 0) AABB aabb, @Local(ordinal = 0) List<VoxelShape> list, @Local(ordinal = 0) boolean flag, @Local(ordinal = 1) boolean flag1, @Local(ordinal = 2) boolean flag2) {
-        if (flag || flag2) {
-            if ((Entity) (Object) this instanceof ServerPlayer player && MFDataAttachments.getMovementState(player).canBonk()) {
+                              @Local(ordinal = 1) Vec3 outVec, @Local(ordinal = 0) AABB aabb, @Local(ordinal = 0) List<VoxelShape> list, @Local(ordinal = 0) boolean flag, @Local(ordinal = 1) boolean flag1, @Local(ordinal = 2) boolean flag2) {
+        if ((flag || flag2) && cir.getReturnValue().equals(outVec)) {
+            if ((Entity) (Object) this instanceof Player player && MFDataAttachments.getMovementState(player).canBonk()) {
                 movementFeatures$ragdoll(player, vec);
             }
         }
@@ -71,13 +75,17 @@ public abstract class EntityMixin {
     }
 
     @Unique
-    private void movementFeatures$ragdoll(ServerPlayer player, Vec3 inVec) {
+    private void movementFeatures$ragdoll(Player player, Vec3 inVec) {
         RagdollLaunchOptions options = RagdollLaunchOptions.builder()
                 .autoSeat(true)
                 .despawnConditions(List.of(DespawnCondition.afterTicks(20)))
                 .lockDismount(false)
                 .build();
-        RagdollAPI.launch(player, inVec.reverse().scale(3), options);
+        if (player instanceof ServerPlayer serverPlayer) {
+            RagdollAPI.launch(serverPlayer, inVec.reverse().scale(3), options);
+        } else {
+            PacketDistributor.sendToServer(new ServerboundBonkPacket(player.getUUID(), inVec));
+        }
         PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
     }
 }

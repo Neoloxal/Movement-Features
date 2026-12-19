@@ -9,7 +9,7 @@ public class MFKeyMappings {
     private static final KeyMapping CRAWL_KEY_MAPPING = new KeyMapping(
             "key.movement_features.crawl",
             InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_C,
+            GLFW.GLFW_KEY_LEFT_ALT,
             KeyMapping.CATEGORY_MOVEMENT
     );
     public static final Lazy<KeyMapping> CRAWL = Lazy.of(() -> CRAWL_KEY_MAPPING);
@@ -23,7 +23,7 @@ public class MFKeyMappings {
     private static final KeyMapping SLIDE_KEY_MAPPING = new KeyMapping(
             "key.movement_features.slide",
             InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_X,
+            GLFW.GLFW_KEY_C,
             KeyMapping.CATEGORY_MOVEMENT
     );
     public static final Lazy<KeyMapping> SLIDE = Lazy.of(() -> SLIDE_KEY_MAPPING);

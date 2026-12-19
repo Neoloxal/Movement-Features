@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.network.handler.MFClientPayloadHandler;
 import com.neoloxal.movement_features.network.handler.MFServerPayloadHandler;
 import com.neoloxal.movement_features.network.payload.ClientboundMovementStateSuccessPacket;
+import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
 import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
 import net.minecraft.world.entity.EntityType;
@@ -32,6 +33,12 @@ public class MFModEvents {
                 ServerboundUpdateMovementStatePacket.TYPE,
                 ServerboundUpdateMovementStatePacket.STREAM_CODEC,
                 MFServerPayloadHandler::updateMovementStateHandler
+        );
+
+        registrar.playToServer(
+                ServerboundBonkPacket.TYPE,
+                ServerboundBonkPacket.STREAM_CODEC,
+                MFServerPayloadHandler::bonkHandler
         );
 
         registrar.playToClient(
