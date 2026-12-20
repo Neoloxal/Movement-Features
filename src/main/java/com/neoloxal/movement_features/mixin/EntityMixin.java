@@ -2,6 +2,7 @@ package com.neoloxal.movement_features.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
+import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import dev.leo.sableplayerragdoll.api.DespawnCondition;
@@ -56,8 +57,11 @@ public abstract class EntityMixin {
     private void collideMixin(Vec3 vec, CallbackInfoReturnable<Vec3> cir,
                               @Local(ordinal = 1) Vec3 outVec, @Local(ordinal = 0) AABB aabb, @Local(ordinal = 0) List<VoxelShape> list, @Local(ordinal = 0) boolean flag, @Local(ordinal = 1) boolean flag1, @Local(ordinal = 2) boolean flag2) {
         if ((flag || flag2) && cir.getReturnValue().equals(outVec)) {
-            if ((Entity) (Object) this instanceof Player player && MFDataAttachments.getMovementState(player).canBonk()) {
-                movementFeatures$ragdoll(player, vec);
+            if ((Entity) (Object) this instanceof Player player) {
+                player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), DirectionalVelocityHolder.NONE);
+                if (MFDataAttachments.getMovementState(player).canBonk()) {
+                    movementFeatures$ragdoll(player, vec);
+                }
             }
         }
         if (this.maxUpStep() > 0.0F && this.onGround() && vec.y < 0 && !flag1) {

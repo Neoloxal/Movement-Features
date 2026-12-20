@@ -1,6 +1,7 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
+import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
@@ -59,9 +60,23 @@ public class MFClientGameEvents {
         Minecraft instance = Minecraft.getInstance();
         Options options = instance.options;
         Player player = instance.player;
-        if (player != null && player.onGround() && MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.VANILLA
+        if (player == null) return;
+        if (player.onGround() && MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.VANILLA
                 && options.keyShift.isDown() && options.keySprint.isDown()) {
             PlayerMovementStateMachine.ROLL.setAsMovementState(player, false);
+        }
+
+        PlayerMovementStateMachine movementState = MFDataAttachments.getMovementStateMachine(player);
+        if (movementState == PlayerMovementStateMachine.VANILLA) {
+            if (MFKeyMappings.DODGE.get().consumeClick()) {
+                if (options.keyLeft.isDown() ^ options.keyRight.isDown()) {
+                    if (options.keyLeft.isDown()) {
+                        PlayerMovementStateMachine.DODGE_LEFT.setAsMovementState(player, false);
+                    } else {
+                        PlayerMovementStateMachine.DODGE_RIGHT.setAsMovementState(player, false);
+                    }
+                }
+            }
         }
     }
 }

@@ -18,6 +18,8 @@ public enum PlayerMovementStateMachine implements IExtensibleEnum {
     DIVE(new DiveMovementState()),
     SLIDE(new SlideMovementState()),
     ROLL(new RollMovementState()),
+    DODGE_LEFT(new DodgeLeftMovementState()),
+    DODGE_RIGHT(new DodgeRightMovementState()),
     BULLET_TIME(new BulletTimeMovementState());
 
     public static final IntFunction<PlayerMovementStateMachine> BY_ID = ByIdMap.continuous(PlayerMovementStateMachine::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);

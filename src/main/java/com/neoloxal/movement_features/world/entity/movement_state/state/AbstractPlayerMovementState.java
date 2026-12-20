@@ -26,6 +26,7 @@ public abstract class AbstractPlayerMovementState {
 
     public void clientExitState(Player player) {}
 
+    // Move key mapping stuff to client movement states.
     public Optional<Lazy<KeyMapping>> getKeyMapping() {
         return Optional.empty();
     }
