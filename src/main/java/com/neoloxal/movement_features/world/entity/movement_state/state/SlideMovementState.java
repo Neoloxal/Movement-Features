@@ -56,6 +56,7 @@ public class SlideMovementState extends AbstractPlayerMovementState {
     @Override
     public void clientExitState(Player player) {
         if (player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() > 0.05) {
+            player.getFoodData().addExhaustion(0.6f);
             player.setDeltaMovement(player.getDeltaMovement().subtract(player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).getVec3()));
             player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), new DirectionalVelocityHolder(0.2, player.getViewYRot(1), player.getViewXRot(1) / 2, 0.1));
         }
@@ -79,6 +80,11 @@ public class SlideMovementState extends AbstractPlayerMovementState {
     @Override
     public Optional<EntityDimensions> getEntityDimensions() {
         return ENTITY_DIMENSIONS;
+    }
+
+    @Override
+    public float getFoodExhaustion() {
+        return 0.5f;
     }
 
     @Override

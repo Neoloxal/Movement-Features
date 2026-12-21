@@ -76,6 +76,11 @@ public class DiveMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
+    public float getFoodExhaustion() {
+        return 0.8f;
+    }
+
+    @Override
     public boolean canBonk() {
         return true;
     }

@@ -10,8 +10,6 @@ import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovement
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
-import dev.leo.sableplayerragdoll.neoforge.network.RagdollTriggerPacket;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
@@ -60,6 +58,11 @@ public class RollMovementState extends AbstractPlayerMovementState {
     @Override
     public Optional<EntityDimensions> getEntityDimensions() {
         return ENTITY_DIMENSIONS;
+    }
+
+    @Override
+    public float getFoodExhaustion() {
+        return 0.4f;
     }
 
     @Override

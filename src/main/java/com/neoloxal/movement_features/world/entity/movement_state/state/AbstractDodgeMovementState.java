@@ -39,6 +39,11 @@ public abstract class AbstractDodgeMovementState extends AbstractPlayerMovementS
     }
 
     @Override
+    public float getFoodExhaustion() {
+        return 1.6f;
+    }
+
+    @Override
     public boolean canBonk() {
         return false;
     }

@@ -4,7 +4,6 @@ import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.network.handler.MFClientPayloadHandler;
 import com.neoloxal.movement_features.network.handler.MFServerPayloadHandler;
 import com.neoloxal.movement_features.network.payload.ClientboundMovementStateSuccessPacket;
-import com.neoloxal.movement_features.network.payload.ClientboundPlayAnimationPacket;
 import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
 import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementStatePacket;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
@@ -46,12 +45,6 @@ public class MFModEvents {
                 ClientboundMovementStateSuccessPacket.TYPE,
                 ClientboundMovementStateSuccessPacket.STREAM_CODEC,
                 MFClientPayloadHandler::movementStateSuccessHandler
-        );
-
-        registrar.playToClient(
-                ClientboundPlayAnimationPacket.TYPE,
-                ClientboundPlayAnimationPacket.STREAM_CODEC,
-                MFClientPayloadHandler::playAnimationHandler
         );
     }
 }

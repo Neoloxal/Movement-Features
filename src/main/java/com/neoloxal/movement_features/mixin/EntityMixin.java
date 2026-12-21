@@ -3,8 +3,8 @@ package com.neoloxal.movement_features.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.neoloxal.movement_features.MovementFeatures;
-import com.neoloxal.movement_features.network.payload.ClientboundPlayAnimationPacket;
 import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
+import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
@@ -94,8 +94,9 @@ public abstract class EntityMixin {
 
     @Inject(method = "collide", at = @At(value = "RETURN", ordinal = 0))
     private void mantleAnimationMixin(Vec3 vec, CallbackInfoReturnable<Vec3> cir) {
-        if ((Entity) (Object) this instanceof ServerPlayer player && player.getData(MFDataAttachments.MANTLING.get())) {
-            PacketDistributor.sendToAllPlayers(new ClientboundPlayAnimationPacket(player.getUUID(), mantleAnimationId));
+        if ((Entity) (Object) this instanceof Player player && player.level().isClientSide() && player.getData(MFDataAttachments.MANTLING.get())) {
+            player.getFoodData().addExhaustion(0.5f);
+            ClientHelper.playAnimation(player, mantleAnimationId);
         }
     }
 

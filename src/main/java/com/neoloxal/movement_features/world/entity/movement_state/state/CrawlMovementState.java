@@ -40,6 +40,11 @@ public class CrawlMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
+    public float getFoodExhaustion() {
+        return 0.1f;
+    }
+
+    @Override
     public boolean canBonk() {
         return false;
     }

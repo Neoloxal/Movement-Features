@@ -29,6 +29,11 @@ public class VanillaMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
+    public float getFoodExhaustion() {
+        return 0;
+    }
+
+    @Override
     public boolean canBonk() {
         return false;
     }

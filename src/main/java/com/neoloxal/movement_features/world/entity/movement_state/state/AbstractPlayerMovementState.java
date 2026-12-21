@@ -39,6 +39,8 @@ public abstract class AbstractPlayerMovementState {
 
     public abstract Optional<EntityDimensions> getEntityDimensions();
 
+    public abstract float getFoodExhaustion();
+
     public abstract boolean canBonk();
 
     protected final void sendStatePayload(Player player) {
