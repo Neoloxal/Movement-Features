@@ -2,23 +2,26 @@ package com.neoloxal.movement_features.listener;
 
 import com.mojang.brigadier.Command;
 import com.mojang.logging.LogUtils;
+import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
+import com.neoloxal.movement_features.util.ClientHelper;
+import com.neoloxal.movement_features.util.VeilUtil;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.state.BulletTimeMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.state.client.AbstractClientPlayerMovementState;
+import foundry.veil.api.client.render.VeilRenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.commands.Commands;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.event.*;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -36,7 +39,7 @@ public class MFClientGameEvents {
         AbstractPlayerMovementState currentMovementState = MFDataAttachments.getMovementState(player);
 
         for (PlayerMovementStateMachine movementState : PlayerMovementStateMachine.values()) {
-            AbstractPlayerMovementState movementState1 = movementState.getMovementState();
+            AbstractClientPlayerMovementState movementState1 = ClientHelper.getClientStateMachine(movementState).getMovementState();
             // Enter
             if (currentMovementState.getStateMachineState() != movementState) {
                 if (movementState1.getKeyMapping().isPresent()) {
@@ -52,7 +55,8 @@ public class MFClientGameEvents {
             ArrayList<Boolean> exitConditions = new ArrayList<>();
             if (currentMovementState.getExitType().exitFromCrouch()) exitConditions.add(options.keyShift.isDown());
             if (currentMovementState.getExitType().exitFromJump()) exitConditions.add(options.keyJump.isDown() && player.getData(MFDataAttachments.JUMPS_LEFT.get()) > 0);
-            if (currentMovementState.getExitType().hasExitKeyMapping()) exitConditions.add(currentMovementState.getExitType().getExitKeyMapping().get().consumeClick());
+            AbstractClientPlayerMovementState clientMovementState = ClientHelper.getClientStateMachine(currentMovementState.getStateMachineState()).getMovementState();
+            if (clientMovementState.exitFromKey() && clientMovementState.getKeyMapping().isPresent()) exitConditions.add(clientMovementState.getKeyMapping().get().get().isDown());
             for (boolean exit : exitConditions) {
                 if (exit) {
                     PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
@@ -65,6 +69,15 @@ public class MFClientGameEvents {
         if (player.getData(MFDataAttachments.MANTLING.get()) != mantleFlag) {
             player.setData(MFDataAttachments.MANTLING.get(), mantleFlag);
         }
+
+        // Shader
+        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float transitionProgress = 0;
+        if (currentMovementState instanceof BulletTimeMovementState bulletTimeMovementState) {
+            transitionProgress = Math.min(1, (player.getData(MFDataAttachments.STATE_TICKS) + partialTick) / (10 * bulletTimeMovementState.timeScale));
+        }
+        VeilRenderSystem.renderer().getPostProcessingManager().getPipeline(VeilUtil.ShaderLocations.SEPIA_SHADER)
+                .getUniform("transitionProgress").setFloat(transitionProgress);
     }
 
     @SubscribeEvent

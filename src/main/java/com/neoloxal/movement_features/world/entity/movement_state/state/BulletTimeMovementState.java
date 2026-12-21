@@ -9,7 +9,6 @@ import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
 
@@ -31,14 +30,6 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
-    public void clientEnterState(Player player) {
-        if (!isSinglePlayer(player.level())) {
-            Vec3 timeScaledVelocity = player.getDeltaMovement().scale(timeScale);
-            player.setDeltaMovement(timeScaledVelocity);
-        }
-    }
-
-    @Override
     public void tick(Player player) {
         float exhaustion = 0.35f;
         if (isSinglePlayer(player.level())) {
@@ -52,14 +43,6 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
         if (isSinglePlayer(player.level())) {
             TickRateManager manager = player.level().tickRateManager();
             manager.setTickRate(normalTickRate);
-        }
-    }
-
-    @Override
-    public void clientExitState(Player player) {
-        if (!isSinglePlayer(player.level())) {
-            Vec3 timeScaledVelocity = player.getDeltaMovement().scale(1 / timeScale);
-            player.setDeltaMovement(timeScaledVelocity);
         }
     }
 

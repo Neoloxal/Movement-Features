@@ -1,0 +1,48 @@
+package com.neoloxal.movement_features.world.entity.movement_state.state.client;
+
+import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.keymapping.MFKeyMappings;
+import com.neoloxal.movement_features.util.ClientHelper;
+import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.common.util.Lazy;
+
+import java.util.Optional;
+
+public class DiveClientMovementState extends AbstractClientPlayerMovementState {
+    private static final Optional<Lazy<KeyMapping>> KEY_MAPPING = Optional.of(MFKeyMappings.DIVE);
+    private static final ResourceLocation ANIMATION_ID = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "dive");
+
+    @Override
+    public PlayerMovementStateMachine getStateMachineState() {
+        return PlayerMovementStateMachine.DIVE;
+    }
+
+    @Override
+    public void clientEnterState(Player player) {
+        PlayerAnimationController controller = ClientHelper.getAnimationController(player);
+        controller.triggerAnimation(ANIMATION_ID);
+        controller.setFirstPersonConfiguration(new FirstPersonConfiguration()
+                .setShowLeftArm(true)
+                .setShowRightArm(true));
+        controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+        controller.setFirstPersonFollowsCamera(true);
+    }
+
+    @Override
+    public Optional<Lazy<KeyMapping>> getKeyMapping() {
+        return KEY_MAPPING;
+    }
+
+    @Override
+    public void onKeyPressed(Player player, PlayerMovementStateMachine movementState) {
+        if (!player.onGround()) {
+            getStateMachineState().setAsMovementState(player, false);
+        }
+    }
+}

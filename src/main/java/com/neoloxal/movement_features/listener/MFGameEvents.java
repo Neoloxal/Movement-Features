@@ -1,6 +1,7 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
+import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
@@ -31,7 +32,7 @@ public class MFGameEvents {
             if (player.onGround()) {
                 player.setData(MFDataAttachments.JUMPS_LEFT, (int) player.getAttribute(MFAttributes.JUMPS).getValue());
             }
-            movementState.clientTick(player);
+            ClientHelper.getClientStateMachine(movementState.getStateMachineState()).getMovementState().clientTick(player);
 
             if (player.hasData(MFDataAttachments.EXTRA_VELOCITY.get()) && player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() > 0) {
                 player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).tick());

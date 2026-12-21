@@ -26,6 +26,14 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+    maven { // For ImGuiMC
+        url = "https://maven.ryanhcode.dev/releases"
+        name = "RyanHCode Maven"
+    }
+    maven { // For Veil
+        name = 'BlameJared Maven (CrT / Bookshelf)'
+        url = 'https://maven.blamejared.com'
+    }
 }
 
 base {
@@ -129,6 +137,12 @@ dependencies {
         exclude group: "io.netty"
     }
     implementation("maven.modrinth:I3mWDgfy:7VQ9pGev")
+
+    implementation("foundry.veil:veil-neoforge-${project.minecraft_version}:${project.veil_version}") {
+        exclude group: "maven.modrinth"
+        exclude group: "me.fallenbreath"
+    }
+    implementation("foundry.imguimc:imguimc-neoforge-${project.minecraft_version}:${project.imguimc_version}")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
