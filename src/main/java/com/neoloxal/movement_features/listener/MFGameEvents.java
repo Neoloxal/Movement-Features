@@ -32,7 +32,7 @@ public class MFGameEvents {
             if (player.onGround()) {
                 player.setData(MFDataAttachments.JUMPS_LEFT, (int) player.getAttribute(MFAttributes.JUMPS).getValue());
             }
-            ClientHelper.getClientStateMachine(movementState.getStateMachineState()).getMovementState().clientTick(player);
+            ClientHelper.getClientStateMachine(movementState.getStateMachineState()).getMovementState().tick(player);
 
             if (player.hasData(MFDataAttachments.EXTRA_VELOCITY.get()) && player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() > 0) {
                 player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).tick());

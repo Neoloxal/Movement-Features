@@ -10,7 +10,7 @@ public class DodgeRightClientMovementState extends AbstractDodgeClientMovementSt
     }
 
     @Override
-    public void clientEnterState(Player player) {
+    public void enterState(Player player) {
         giveVelocity(player, 90);
     }
 }

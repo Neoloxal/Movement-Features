@@ -17,8 +17,8 @@ public class MFClientPayloadHandler {
                 PlayerAnimationController controller = ClientHelper.getAnimationController(player);
                 controller.stop();
                 controller.setFirstPersonMode(FirstPersonMode.NONE);
-                ClientHelper.getClientStateMachine(payload.newState()).getMovementState().clientEnterState(player);
-                ClientHelper.getClientStateMachine(payload.oldState()).getMovementState().clientExitState(player);
+                ClientHelper.getClientStateMachine(payload.newState()).getMovementState().enterState(player);
+                ClientHelper.getClientStateMachine(payload.oldState()).getMovementState().exitState(player);
                 player.refreshDimensions();
 
                 player.setData(MFDataAttachments.STATE_TICKS.get(), 0);

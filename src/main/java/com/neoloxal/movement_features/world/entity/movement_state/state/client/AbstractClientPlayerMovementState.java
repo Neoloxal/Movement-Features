@@ -10,11 +10,11 @@ import java.util.Optional;
 public abstract class AbstractClientPlayerMovementState {
     public abstract PlayerMovementStateMachine getStateMachineState();
 
-    public void clientEnterState(Player player) {}
+    public void enterState(Player player) {}
 
-    public void clientTick(Player player) {}
+    public void tick(Player player) {}
 
-    public void clientExitState(Player player) {}
+    public void exitState(Player player) {}
 
     public Optional<Lazy<KeyMapping>> getKeyMapping() {
         return Optional.empty();

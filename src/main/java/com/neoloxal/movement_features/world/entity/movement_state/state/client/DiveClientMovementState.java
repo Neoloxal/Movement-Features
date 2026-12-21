@@ -24,7 +24,7 @@ public class DiveClientMovementState extends AbstractClientPlayerMovementState {
     }
 
     @Override
-    public void clientEnterState(Player player) {
+    public void enterState(Player player) {
         PlayerAnimationController controller = ClientHelper.getAnimationController(player);
         controller.triggerAnimation(ANIMATION_ID);
         controller.setFirstPersonConfiguration(new FirstPersonConfiguration()

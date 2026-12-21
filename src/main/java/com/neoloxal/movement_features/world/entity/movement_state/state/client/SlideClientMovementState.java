@@ -26,7 +26,7 @@ public class SlideClientMovementState extends AbstractClientPlayerMovementState 
     }
 
     @Override
-    public void clientEnterState(Player player) {
+    public void enterState(Player player) {
         player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), new DirectionalVelocityHolder(0.8, player.getViewYRot(1), 0, 0.8));
 
         PlayerAnimationController controller = ClientHelper.getAnimationController(player);
@@ -39,14 +39,14 @@ public class SlideClientMovementState extends AbstractClientPlayerMovementState 
     }
 
     @Override
-    public void clientTick(Player player) {
+    public void tick(Player player) {
         if (player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() < 0.05) {
             PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
         }
     }
 
     @Override
-    public void clientExitState(Player player) {
+    public void exitState(Player player) {
         if (player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() > 0.05) {
             player.getFoodData().addExhaustion(0.6f);
             player.setDeltaMovement(player.getDeltaMovement().subtract(player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).getVec3()));

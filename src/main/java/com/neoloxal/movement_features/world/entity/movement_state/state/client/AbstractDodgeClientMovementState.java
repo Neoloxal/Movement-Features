@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 
 public abstract class AbstractDodgeClientMovementState extends AbstractClientPlayerMovementState {
     @Override
-    public void clientTick(Player player) {
+    public void tick(Player player) {
         if (player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() < 0.05) {
             PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
         }

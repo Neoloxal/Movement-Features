@@ -24,7 +24,7 @@ public class BulletTimeClientMovementState extends AbstractClientPlayerMovementS
     }
 
     @Override
-    public void clientEnterState(Player player) {
+    public void enterState(Player player) {
         if (!isSinglePlayer(player.level())) {
             Vec3 timeScaledVelocity = player.getDeltaMovement().scale(timeScale.get());
             player.setDeltaMovement(timeScaledVelocity);
@@ -33,7 +33,7 @@ public class BulletTimeClientMovementState extends AbstractClientPlayerMovementS
     }
 
     @Override
-    public void clientExitState(Player player) {
+    public void exitState(Player player) {
         if (!isSinglePlayer(player.level())) {
             Vec3 timeScaledVelocity = player.getDeltaMovement().scale(1 / timeScale.get());
             player.setDeltaMovement(timeScaledVelocity);
