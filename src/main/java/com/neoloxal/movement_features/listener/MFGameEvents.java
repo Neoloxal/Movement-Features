@@ -63,12 +63,14 @@ public class MFGameEvents {
                         }
                     }
                 }
+                if (currentState.getStateMachineState() == PlayerMovementStateMachine.ROLL) {
+                    event.setDamageMultiplier(0.25f);
+                }
             } else {
                 if (player.getData(MFDataAttachments.SLIDE_BUFFER) > 0 &&
                         (event.getDistance() > 5 || MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.DIVE)) {
                     if (MFDataAttachments.getMovementStateMachine(player) != PlayerMovementStateMachine.SLIDE) {
                         PlayerMovementStateMachine.ROLL.setAsMovementState(player, false);
-                        event.setDamageMultiplier(0.5f);
                     }
                 }
             }

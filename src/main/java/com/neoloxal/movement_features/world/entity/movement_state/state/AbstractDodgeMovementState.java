@@ -40,7 +40,7 @@ public abstract class AbstractDodgeMovementState extends AbstractPlayerMovementS
 
     @Override
     public float getFoodExhaustion() {
-        return 1.6f;
+        return 8f;
     }
 
     @Override

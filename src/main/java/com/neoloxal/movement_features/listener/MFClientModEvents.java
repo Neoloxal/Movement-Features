@@ -6,6 +6,7 @@ import com.neoloxal.movement_features.client.gui.MovementStateGuiLayer;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import org.slf4j.Logger;

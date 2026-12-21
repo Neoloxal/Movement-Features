@@ -47,6 +47,10 @@ public class MFDataAttachments {
 
     public static final Supplier<AttachmentType<Boolean>> MANTLING = booleanAttachmentSynced("mantling", false);
 
+    public static final Supplier<AttachmentType<Boolean>> SHOW_DEBUG = ATTACHMENT_TYPES.register(
+            "show_debug", () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL).copyOnDeath().build()
+    );
+
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);
     }
