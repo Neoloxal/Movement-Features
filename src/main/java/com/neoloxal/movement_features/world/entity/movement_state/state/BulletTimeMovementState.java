@@ -9,6 +9,7 @@ import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.Tags;
 
 import java.util.Optional;
 
@@ -36,6 +37,11 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
             exhaustion *= 1 / timeScale;
         }
         player.causeFoodExhaustion(exhaustion);
+        if (!player.level().isClientSide()) {
+            if (!player.getItemInHand(player.getUsedItemHand()).is(Tags.Items.TOOLS_BOW)) {
+                PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
+            }
+        }
     }
 
     @Override

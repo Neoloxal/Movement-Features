@@ -1,16 +1,23 @@
 package com.neoloxal.movement_features.listener;
 
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -47,6 +54,10 @@ public class MFGameEvents {
             if (player.hasData(MFDataAttachments.INVULNERABILITY_TICKS.get()) && player.getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) > 0) {
                 player.setData(MFDataAttachments.INVULNERABILITY_TICKS.get(), player.getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) - 1);
             }
+
+            if (player.onGround() && movementState.getExitType().exitFromLanding()) {
+                PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
+            }
         }
     }
 
@@ -56,14 +67,6 @@ public class MFGameEvents {
         if (entity instanceof Player player) {
             if (player instanceof ServerPlayer) {
                 AbstractPlayerMovementState currentState = MFDataAttachments.getMovementState(entity);
-                for (PlayerMovementStateMachine movementState : PlayerMovementStateMachine.values()) {
-                    AbstractPlayerMovementState movementState1 = movementState.getMovementState();
-                    if (currentState.getStateMachineState() == movementState) {
-                        if (movementState1.getExitType().exitFromLanding()) {
-                            PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
-                        }
-                    }
-                }
                 if (currentState.getStateMachineState() == PlayerMovementStateMachine.ROLL) {
                     event.setDamageMultiplier(0.25f);
                 }
@@ -114,5 +117,29 @@ public class MFGameEvents {
         if (event.getEntity().getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) > 0) {
             event.setAmount(0);
         }
+    }
+
+    @SubscribeEvent
+    public static void registerCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(
+                Commands.literal("movement_features")
+                        .then(Commands.literal("set_movement_state")
+                                .requires(commandSourceStack -> commandSourceStack.hasPermission(Commands.LEVEL_ADMINS))
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .then(Commands.argument("state", StringArgumentType.word())
+                                                .executes(context -> {
+                                                    Player player = EntityArgument.getPlayer(context, "player");
+                                                    try {
+                                                        PlayerMovementStateMachine stateMachine = PlayerMovementStateMachine.valueOf(StringArgumentType.getString(context, "state"));
+                                                        stateMachine.setAsMovementState(player, false);
+                                                    } catch (IllegalArgumentException e) {
+                                                        throw new SimpleCommandExceptionType(Component.translatable("commands.movement_features.not_movement_state")).create();
+                                                    }
+                                                    return Command.SINGLE_SUCCESS;
+                                                })
+                                        )
+                                )
+                        )
+        );
     }
 }

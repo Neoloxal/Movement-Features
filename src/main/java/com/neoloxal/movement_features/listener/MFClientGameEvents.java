@@ -1,6 +1,8 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
@@ -16,6 +18,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -124,13 +128,14 @@ public class MFClientGameEvents {
     @SubscribeEvent
     public static void registerClientCommands(RegisterClientCommandsEvent event) {
         event.getDispatcher().register(
-                Commands.literal("movement_features")
+                Commands.literal("movement_features_client")
                         .then(Commands.literal("toggle_debug_gui")
                                 .executes(context -> {
                                     Entity entity = context.getSource().getEntity();
                                     entity.setData(MFDataAttachments.SHOW_DEBUG.get(), !entity.getData(MFDataAttachments.SHOW_DEBUG.get()));
                                     return Command.SINGLE_SUCCESS;
-                                }))
+                                })
+                        )
         );
     }
 }
