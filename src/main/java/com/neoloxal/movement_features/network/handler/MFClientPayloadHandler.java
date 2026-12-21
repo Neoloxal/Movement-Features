@@ -20,6 +20,8 @@ public class MFClientPayloadHandler {
                 payload.oldState().getMovementState().clientExitState(player);
                 payload.newState().getMovementState().clientEnterState(player);
                 player.refreshDimensions();
+
+                player.setData(MFDataAttachments.STATE_TICKS.get(), 0);
             }
         });
     }

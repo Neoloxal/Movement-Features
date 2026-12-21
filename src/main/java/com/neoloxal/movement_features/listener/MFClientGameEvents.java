@@ -8,10 +8,12 @@ import com.neoloxal.movement_features.world.entity.movement_state.state.Abstract
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -81,6 +83,18 @@ public class MFClientGameEvents {
                         PlayerMovementStateMachine.DODGE_RIGHT.setAsMovementState(player, false);
                     }
                 }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void OnComputeCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        Player player = Minecraft.getInstance().player;
+        if (player != null && Minecraft.getInstance().options.getCameraType().isFirstPerson() && MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.ROLL) {
+            double partialTicks = event.getPartialTick();
+            int stateTicks = player.getData(MFDataAttachments.STATE_TICKS.get());
+            if (stateTicks < 15) {
+                event.setPitch((float) Mth.lerp(((double) stateTicks + partialTicks) / 14d, event.getPitch(), event.getPitch() + 360));
             }
         }
     }

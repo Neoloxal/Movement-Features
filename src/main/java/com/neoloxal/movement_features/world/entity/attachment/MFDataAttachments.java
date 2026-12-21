@@ -29,6 +29,10 @@ public class MFDataAttachments {
                     .build()
     );
 
+    public static final Supplier<AttachmentType<Integer>> STATE_TICKS = ATTACHMENT_TYPES.register(
+            "state_ticks", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
+    );
+
     public static final Supplier<AttachmentType<DirectionalVelocityHolder>> EXTRA_VELOCITY = ATTACHMENT_TYPES.register(
             "extra_velocity", () -> AttachmentType.builder(() -> DirectionalVelocityHolder.NONE).build()
     );

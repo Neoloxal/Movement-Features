@@ -32,6 +32,7 @@ public class PlayerMovementStateUtil {
             boolean flag1 = player.getFoodData().getFoodLevel() > 6;
             if (flag1 || flag) {
                 player.setData(MFDataAttachments.MOVEMENT_STATE.get(), newState);
+                player.setData(MFDataAttachments.STATE_TICKS.get(), 0);
                 player.getFoodData().addExhaustion(newState.getMovementState().getFoodExhaustion());
                 player.refreshDimensions();
                 PacketDistributor.sendToAllPlayers(new ClientboundMovementStateSuccessPacket(player.getUUID(), oldState, newState));
