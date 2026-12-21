@@ -41,6 +41,8 @@ public class MFDataAttachments {
             "slide_buffer", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
     );
 
+    public static final Supplier<AttachmentType<Boolean>> MANTLING = booleanAttachmentSynced("mantling", false);
+
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);
     }

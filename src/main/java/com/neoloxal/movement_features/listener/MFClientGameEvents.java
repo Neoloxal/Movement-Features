@@ -53,6 +53,11 @@ public class MFClientGameEvents {
                 }
             }
         }
+
+        boolean mantleFlag = !player.onGround() && (options.keyJump.isDown() && currentMovementState.getMovementRestriction().canJump());
+        if (player.getData(MFDataAttachments.MANTLING.get()) != mantleFlag) {
+            player.setData(MFDataAttachments.MANTLING.get(), mantleFlag);
+        }
     }
 
     @SubscribeEvent

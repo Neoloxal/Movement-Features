@@ -1,6 +1,9 @@
 package com.neoloxal.movement_features.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.network.payload.ClientboundPlayAnimationPacket;
 import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
 import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
@@ -8,7 +11,7 @@ import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovement
 import dev.leo.sableplayerragdoll.api.DespawnCondition;
 import dev.leo.sableplayerragdoll.api.RagdollAPI;
 import dev.leo.sableplayerragdoll.api.RagdollLaunchOptions;
-import dev.leo.sableplayerragdoll.neoforge.network.RagdollTriggerPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -26,10 +29,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
-import java.util.Objects;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin {
+    @Unique private final ResourceLocation mantleAnimationId = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "mantle");
+
     @Shadow public abstract float maxUpStep();
 
     @Shadow public abstract boolean onGround();
@@ -47,13 +51,9 @@ public abstract class EntityMixin {
     }
 
     @Shadow
-    public int invulnerableTime;
+    private boolean onGround;
 
-    @Inject(
-            method = "collide",
-            at = @At("RETURN"),
-            cancellable = true
-    )
+    @Inject(method = "collide", at = @At("RETURN"), cancellable = true)
     private void collideMixin(Vec3 vec, CallbackInfoReturnable<Vec3> cir,
                               @Local(ordinal = 1) Vec3 outVec, @Local(ordinal = 0) AABB aabb, @Local(ordinal = 0) List<VoxelShape> list, @Local(ordinal = 0) boolean flag, @Local(ordinal = 1) boolean flag1, @Local(ordinal = 2) boolean flag2) {
         if ((flag || flag2) && cir.getReturnValue().equals(outVec)) {
@@ -75,6 +75,27 @@ public abstract class EntityMixin {
             if (collidedPos != null && !collidedPos.equals(new Vec3(0, -this.maxUpStep(), 0))) {
                 cir.setReturnValue(movement.add(collidedPos));
             }
+        }
+    }
+
+    @ModifyExpressionValue(
+            method = "collide",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/entity/Entity;onGround()Z"
+            )
+    )
+    private boolean stepUpMantleMixin(boolean original) {
+        if ((Entity) (Object) this instanceof Player player) {
+            return player.getData(MFDataAttachments.MANTLING.get()) || original;
+        }
+        return original;
+    }
+
+    @Inject(method = "collide", at = @At(value = "RETURN", ordinal = 0))
+    private void mantleAnimationMixin(Vec3 vec, CallbackInfoReturnable<Vec3> cir) {
+        if ((Entity) (Object) this instanceof ServerPlayer player && player.getData(MFDataAttachments.MANTLING.get())) {
+            PacketDistributor.sendToAllPlayers(new ClientboundPlayAnimationPacket(player.getUUID(), mantleAnimationId));
         }
     }
 

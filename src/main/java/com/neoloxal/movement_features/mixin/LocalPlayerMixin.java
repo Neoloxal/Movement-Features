@@ -22,10 +22,7 @@ public abstract class LocalPlayerMixin extends AbstractClientPlayer {
         super(clientLevel, gameProfile);
     }
 
-    @ModifyReturnValue(
-            method = "canStartSprinting",
-            at = @At("RETURN")
-    )
+    @ModifyReturnValue(method = "canStartSprinting", at = @At("RETURN"))
     private boolean restrictSprint(boolean original) {
         return original && movementFeatures$getMovementRestrictions().canSprint();
     }

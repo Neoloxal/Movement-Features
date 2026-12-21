@@ -19,20 +19,14 @@ public abstract class PlayerMixin extends LivingEntity {
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
     }
-    @Inject(
-            method = "jumpFromGround",
-            at = @At("HEAD")
-    )
+    @Inject(method = "jumpFromGround", at = @At("HEAD"))
     private void jumpFromGroundMixin(CallbackInfo ci) {
         if (this.level().isClientSide()) {
             this.setData(MFDataAttachments.JUMPS_LEFT, this.getData(MFDataAttachments.JUMPS_LEFT) - 1);
         }
     }
 
-    @ModifyReturnValue(
-            method = "getDefaultDimensions",
-            at = @At("RETURN")
-    )
+    @ModifyReturnValue(method = "getDefaultDimensions", at = @At("RETURN"))
     private EntityDimensions getDefaultDimensionsMixin(EntityDimensions defaultDimensions) {
         if (!hasData(MFDataAttachments.MOVEMENT_STATE.get())) return defaultDimensions;
 
@@ -42,10 +36,7 @@ public abstract class PlayerMixin extends LivingEntity {
         return defaultDimensions;
     }
 
-    @Inject(
-            method = "updatePlayerPose",
-            at = @At("TAIL")
-    )
+    @Inject(method = "updatePlayerPose", at = @At("TAIL"))
     private void updatePlayerPoseMixin(CallbackInfo ci) {
         if (hasData(MFDataAttachments.MOVEMENT_STATE.get())) {
             PlayerMovementStateMachine movementState = getData(MFDataAttachments.MOVEMENT_STATE.get());

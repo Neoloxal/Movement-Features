@@ -9,6 +9,7 @@ import com.neoloxal.movement_features.world.entity.movement_state.state.BulletTi
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -35,10 +36,7 @@ public abstract class LivingEntityMixin extends Entity {
         return this.getData(MFDataAttachments.JUMPS_LEFT) > 0;
     }
 
-    @ModifyReturnValue(
-            method = "getDefaultGravity",
-            at = @At("RETURN")
-    )
+    @ModifyReturnValue(method = "getDefaultGravity", at = @At("RETURN"))
     private double getDefaultGravityMixin(double original) {
         if (BulletTimeMovementState.isSinglePlayer(level())) return original;
         if (MFDataAttachments.getMovementStateMachine((LivingEntity) (Object) this) == PlayerMovementStateMachine.BULLET_TIME) {
@@ -47,10 +45,7 @@ public abstract class LivingEntityMixin extends Entity {
         return original;
     }
 
-    @ModifyReturnValue(
-            method = "getFlyingSpeed",
-            at = @At("RETURN")
-    )
+    @ModifyReturnValue(method = "getFlyingSpeed", at = @At("RETURN"))
     private float getFlyingSpeedMixin(float original) {
         if (BulletTimeMovementState.isSinglePlayer(level())) return original;
         if (MFDataAttachments.getMovementStateMachine((LivingEntity) (Object) this) == PlayerMovementStateMachine.BULLET_TIME) {
@@ -59,11 +54,7 @@ public abstract class LivingEntityMixin extends Entity {
         return original;
     }
 
-    @ModifyVariable(
-            method = "travel",
-            at = @At("STORE"),
-            ordinal = 1
-    )
+    @ModifyVariable(method = "travel", at = @At("STORE"), ordinal = 1)
     private float lowerHorizontalDrag(float original) {
         if (BulletTimeMovementState.isSinglePlayer(level())) return original;
         if (MFDataAttachments.getMovementStateMachine((LivingEntity) (Object) this) == PlayerMovementStateMachine.BULLET_TIME) {
@@ -92,5 +83,10 @@ public abstract class LivingEntityMixin extends Entity {
     private void addExtraVelocity(Vec3 travelVector, CallbackInfo ci) {
         DirectionalVelocityHolder velocityHolder = getData(MFDataAttachments.EXTRA_VELOCITY.get());
         setDeltaMovement(getDeltaMovement().add(velocityHolder.getVec3()));
+    }
+
+    @ModifyReturnValue(method = "maxUpStep", at = @At("RETURN"))
+    private float maxUpStepMixin(float original) {
+        return getData(MFDataAttachments.MANTLING.get()) ? original + 2 : original;
     }
 }
