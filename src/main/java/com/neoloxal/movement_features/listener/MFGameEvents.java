@@ -49,7 +49,7 @@ public class MFGameEvents {
                 player.setData(MFDataAttachments.SLIDE_BUFFER.get(), player.getData(MFDataAttachments.SLIDE_BUFFER.get()) - 1);
             }
 
-            if (player.onGround()) {
+            if (player.onGround() || player.isInLiquid()) {
                 if (player.getData(MFDataAttachments.SLIDE_BUFFER) > 0 &&
                         movementState.getStateMachineState() == PlayerMovementStateMachine.DIVE) {
                     if (movementState.getStateMachineState() != PlayerMovementStateMachine.SLIDE) {

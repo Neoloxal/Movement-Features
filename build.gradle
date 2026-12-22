@@ -62,7 +62,7 @@ neoForge {
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-            programArguments.addAll '--username', 'neo', '--uuid', '00000000-0000-0000-0000-000000000001'
+            programArguments.addAll '--username', 'Neoloxal', '--uuid', '0699057e-febf-47a0-9b16-552a5b64dd92'
         }
 
         clientPlayerTwo {

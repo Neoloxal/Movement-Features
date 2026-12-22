@@ -38,6 +38,11 @@ public class ClientHelper {
         controller.triggerAnimation(animationId);
     }
 
+    public static boolean isFirstPersonAndLocal(Player player) {
+        Player localPlayer = Minecraft.getInstance().player;
+        return localPlayer == player && Minecraft.getInstance().options.getCameraType().isFirstPerson();
+    }
+
     public static PlayerAnimationController getAnimationController(Player player) {
         return (PlayerAnimationController) PlayerAnimationAccess.getPlayerAnimationLayer(
                 (AbstractClientPlayer) player, MovementFeaturesClient.ANIMATION_LAYER_ID

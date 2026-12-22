@@ -29,6 +29,7 @@ import java.util.List;
 @Mixin(Entity.class)
 public abstract class EntityMixin {
     @Unique private final ResourceLocation mantleAnimationId = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "mantle");
+    @Unique private final ResourceLocation mantleFirstPersonAnimationId = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "mantle_first_person");
 
     @Shadow public abstract float maxUpStep();
 
@@ -95,7 +96,7 @@ public abstract class EntityMixin {
     private void mantleAnimationMixin(Vec3 vec, CallbackInfoReturnable<Vec3> cir) {
         if ((Entity) (Object) this instanceof Player player && player.level().isClientSide() && player.getData(MFDataAttachments.MANTLING.get())) {
             player.getFoodData().addExhaustion(0.5f);
-            ClientHelper.playAnimation(player, mantleAnimationId);
+            ClientHelper.playAnimation(player, ClientHelper.isFirstPersonAndLocal(player) ? mantleFirstPersonAnimationId : mantleAnimationId);
         }
     }
 

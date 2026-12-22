@@ -1,5 +1,6 @@
 package com.neoloxal.movement_features;
 
+import com.neoloxal.movement_features.client.CapeAttachmentModifier;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.listener.MFClientGameEvents;
 import com.neoloxal.movement_features.listener.MFClientModEvents;
@@ -31,7 +32,7 @@ public class MovementFeaturesClient {
 
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(ANIMATION_LAYER_ID, 1501,
                 player -> new PlayerAnimationController(player,
-                        (animationController, animationData, animationSetter) -> PlayState.STOP));
+                        (animationController, animationData, animationSetter) -> PlayState.STOP).addModifierLast(new CapeAttachmentModifier()));
 
         ClientHelper.registerClientStateMachine(PlayerMovementStateMachine.VANILLA, ClientPlayerMovementStateMachine.VANILLA);
         ClientHelper.registerClientStateMachine(PlayerMovementStateMachine.CRAWL, ClientPlayerMovementStateMachine.CRAWL);
