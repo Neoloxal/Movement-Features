@@ -5,6 +5,7 @@ import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovement
 import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
@@ -36,7 +37,9 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
         if (isSinglePlayer(player.level())) {
             exhaustion *= 1 / timeScale;
         }
-        player.causeFoodExhaustion(exhaustion);
+        if (((ServerPlayer) player).gameMode.isSurvival()) {
+            player.causeFoodExhaustion(exhaustion);
+        }
         if (!player.level().isClientSide()) {
             if (!player.getItemInHand(player.getUsedItemHand()).is(Tags.Items.TOOLS_BOW)) {
                 PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);

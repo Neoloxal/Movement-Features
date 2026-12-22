@@ -1,5 +1,6 @@
 package com.neoloxal.movement_features.util;
 
+import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.MovementFeaturesClient;
 import com.neoloxal.movement_features.world.entity.movement_state.ClientPlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
@@ -45,5 +46,10 @@ public class ClientHelper {
 
     public static void registerClientStateMachine(PlayerMovementStateMachine stateMachine, ClientPlayerMovementStateMachine clientStateMachine) {
         stateMachineMap.put(stateMachine, clientStateMachine);
+    }
+
+    public static class ShaderLocations {
+        public static final ResourceLocation SPEED_SHADER = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "speed_lines");
+        public static final ResourceLocation SEPIA_SHADER = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "sepia");
     }
 }

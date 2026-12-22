@@ -15,7 +15,6 @@ public class SlideMovementState extends AbstractPlayerMovementState {
             .build();
     private static final MovementStateExitType EXIT_TYPE = new MovementStateExitType.Builder()
             .setJump(true)
-            .setLanding(true)
             .build();
 
     @Override

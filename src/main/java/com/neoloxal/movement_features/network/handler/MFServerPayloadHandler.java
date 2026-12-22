@@ -28,7 +28,10 @@ public class MFServerPayloadHandler {
     public static void bonkHandler(final ServerboundBonkPacket payload, final IPayloadContext context) {
         context.enqueueWork(() -> {
             Player player = context.player().level().getPlayerByUUID(payload.player());
-            player.getFoodData().addExhaustion(0.5f);
+            assert player != null;
+            if (((ServerPlayer) player).gameMode.isSurvival()) {
+                player.getFoodData().addExhaustion(0.5f);
+            }
             RagdollLaunchOptions options = RagdollLaunchOptions.builder()
                     .autoSeat(true)
                     .despawnConditions(List.of(DespawnCondition.afterTicks(20)))

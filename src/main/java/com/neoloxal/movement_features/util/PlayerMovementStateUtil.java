@@ -5,6 +5,7 @@ import com.neoloxal.movement_features.network.payload.ServerboundUpdateMovementS
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -24,7 +25,9 @@ public class PlayerMovementStateUtil {
             if (flag1 || flag) {
                 player.setData(MFDataAttachments.MOVEMENT_STATE.get(), newState);
                 player.setData(MFDataAttachments.STATE_TICKS.get(), 0);
-                player.getFoodData().addExhaustion(newState.getMovementState().getFoodExhaustion());
+                if (((ServerPlayer) player).gameMode.isSurvival()) {
+                    player.getFoodData().addExhaustion(newState.getMovementState().getFoodExhaustion());
+                }
                 player.refreshDimensions();
                 PacketDistributor.sendToAllPlayers(new ClientboundMovementStateSuccessPacket(player.getUUID(), oldState, newState));
 

@@ -6,6 +6,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -19,42 +20,32 @@ public class MovementStateGuiLayer implements LayeredDraw.Layer {
         if (!player.getData(MFDataAttachments.SHOW_DEBUG)) return;
         if (Minecraft.getInstance().getDebugOverlay().showDebugScreen()) return;
 
-        guiGraphics.drawString(
-                Minecraft.getInstance().font,
-                "State: %s".formatted(MFDataAttachments.getMovementStateMachine(player).name()),
-                0, 0,
-                0xffffff
-        );
-        guiGraphics.drawString(
-                Minecraft.getInstance().font,
-                "Ticks in state: %s".formatted(player.getData(MFDataAttachments.STATE_TICKS)),
-                0, Minecraft.getInstance().font.lineHeight,
-                0xffffff
-        );
-        guiGraphics.drawString(
-                Minecraft.getInstance().font,
-                "Slide Buffer: %s".formatted(player.getData(MFDataAttachments.SLIDE_BUFFER)),
-                0, Minecraft.getInstance().font.lineHeight * 2,
-                0xffffff
-        );
-        guiGraphics.drawString(
-                Minecraft.getInstance().font,
-                "Jumps: %s".formatted(player.getData(MFDataAttachments.JUMPS_LEFT)),
-                0, Minecraft.getInstance().font.lineHeight * 3,
-                0xffffff
-        );
+        renderDebugString(guiGraphics, 0, "State: %s", MFDataAttachments.getMovementStateMachine(player).name());
+
+        renderDebugString(guiGraphics, 1, "Ticks in state: %s", player.getData(MFDataAttachments.STATE_TICKS));
+
+        renderDebugString(guiGraphics, 2, "Slide Buffer: %s", player.getData(MFDataAttachments.SLIDE_BUFFER));
+
+        renderDebugString(guiGraphics, 3, "Jumps: %s", player.getData(MFDataAttachments.JUMPS_LEFT));
+
         DirectionalVelocityHolder velocityHolder = player.getData(MFDataAttachments.EXTRA_VELOCITY);
-        guiGraphics.drawString(
+        renderDebugString(guiGraphics, 4, "EV: vel-%s yaw-%s pitch-%s damping-%s", velocityHolder.velocity(), velocityHolder.yaw(), velocityHolder.pitch(), velocityHolder.damp());
+
+        renderDebugString(guiGraphics, 5, "Mantling: %s", player.getData(MFDataAttachments.MANTLING));
+
+        double speed = player.getDeltaMovement().horizontalDistance();
+        renderDebugString(guiGraphics, 6, "Speed: %s", speed);
+
+        float speedProgress = (float) (Math.max(0, speed - 0.7) / 1.3);
+        renderDebugString(guiGraphics, 7, "Speed Progress: %s", speedProgress);
+    }
+
+    private void renderDebugString(GuiGraphics guiGraphics, int id, String text, Object... values) {
+        guiGraphics.drawStringWithBackdrop(
                 Minecraft.getInstance().font,
-                "EV: vel-%s yaw-%s pitch-%s damping-%s".formatted(velocityHolder.velocity(), velocityHolder.yaw(), velocityHolder.pitch(), velocityHolder.damp()),
-                0, Minecraft.getInstance().font.lineHeight * 4,
-                0xffffff
-        );
-        guiGraphics.drawString(
-                Minecraft.getInstance().font,
-                "Mantling: %s".formatted(player.getData(MFDataAttachments.MANTLING)),
-                0, Minecraft.getInstance().font.lineHeight * 5,
-                0xffffff
+                Component.literal(text.formatted(values)),
+                0, Minecraft.getInstance().font.lineHeight * id,
+                1, 0xffffff
         );
     }
 }

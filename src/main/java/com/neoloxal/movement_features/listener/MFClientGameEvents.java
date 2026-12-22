@@ -1,13 +1,9 @@
 package com.neoloxal.movement_features.listener;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.logging.LogUtils;
-import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
 import com.neoloxal.movement_features.util.ClientHelper;
-import com.neoloxal.movement_features.util.VeilUtil;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
@@ -18,20 +14,24 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
 
 public class MFClientGameEvents {
     private static final Logger LOGGER = LogUtils.getLogger();
+
+    @SubscribeEvent
+    public static void onJoin(ClientPlayerNetworkEvent.LoggingIn event) {
+        VeilRenderSystem.renderer().getPostProcessingManager().add(ClientHelper.ShaderLocations.SPEED_SHADER);
+    }
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Pre event) {
@@ -69,19 +69,24 @@ public class MFClientGameEvents {
             }
         }
 
-        boolean mantleFlag = !player.onGround() && (options.keyJump.isDown() && currentMovementState.getMovementRestriction().canJump());
+        boolean mantleFlag = !player.onGround() && !player.getAbilities().flying && (options.keyJump.isDown() && currentMovementState.getMovementRestriction().canJump());
         if (player.getData(MFDataAttachments.MANTLING.get()) != mantleFlag) {
             player.setData(MFDataAttachments.MANTLING.get(), mantleFlag);
         }
 
         // Shader
         float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-        float transitionProgress = 0;
+        float bulletTransitionProgress = 0;
         if (currentMovementState instanceof BulletTimeMovementState bulletTimeMovementState) {
-            transitionProgress = Math.min(1, (player.getData(MFDataAttachments.STATE_TICKS) + partialTick) / (10 * bulletTimeMovementState.timeScale));
+            bulletTransitionProgress = Math.min(1, (player.getData(MFDataAttachments.STATE_TICKS) + partialTick) / (10 * bulletTimeMovementState.timeScale));
         }
-        VeilRenderSystem.renderer().getPostProcessingManager().getPipeline(VeilUtil.ShaderLocations.SEPIA_SHADER)
-                .getUniform("transitionProgress").setFloat(transitionProgress);
+        VeilRenderSystem.renderer().getPostProcessingManager().getPipeline(ClientHelper.ShaderLocations.SEPIA_SHADER)
+                .getUniform("transitionProgress").setFloat(bulletTransitionProgress);
+
+        double speed = player.getDeltaMovement().horizontalDistance();
+        float speedProgress = (float) Math.min(1.1, Math.max(0, speed - 0.6) / 1.1);
+        VeilRenderSystem.renderer().getPostProcessingManager().getPipeline(ClientHelper.ShaderLocations.SPEED_SHADER)
+                .getUniform("speedProgress").setFloat(speedProgress);
     }
 
     @SubscribeEvent
