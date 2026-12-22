@@ -48,15 +48,22 @@ public class MFGameEvents {
             if (player.hasData(MFDataAttachments.SLIDE_BUFFER.get()) && player.getData(MFDataAttachments.SLIDE_BUFFER.get()) > 0) {
                 player.setData(MFDataAttachments.SLIDE_BUFFER.get(), player.getData(MFDataAttachments.SLIDE_BUFFER.get()) - 1);
             }
+
+            if (player.onGround()) {
+                if (player.getData(MFDataAttachments.SLIDE_BUFFER) > 0 &&
+                        movementState.getStateMachineState() == PlayerMovementStateMachine.DIVE) {
+                    if (movementState.getStateMachineState() != PlayerMovementStateMachine.SLIDE) {
+                        PlayerMovementStateMachine.ROLL.setAsMovementState(player, false);
+                    }
+                } else if (movementState.getExitType().exitFromLanding()) {
+                    PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
+                }
+            }
         } else {
             movementState.tick(player);
 
             if (player.hasData(MFDataAttachments.INVULNERABILITY_TICKS.get()) && player.getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) > 0) {
                 player.setData(MFDataAttachments.INVULNERABILITY_TICKS.get(), player.getData(MFDataAttachments.INVULNERABILITY_TICKS.get()) - 1);
-            }
-
-            if (player.onGround() && movementState.getExitType().exitFromLanding()) {
-                PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
             }
         }
     }
@@ -71,8 +78,7 @@ public class MFGameEvents {
                     event.setDamageMultiplier(0.25f);
                 }
             } else {
-                if (player.getData(MFDataAttachments.SLIDE_BUFFER) > 0 &&
-                        (event.getDistance() > 5 || MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.DIVE)) {
+                if (player.getData(MFDataAttachments.SLIDE_BUFFER) > 0 && event.getDistance() > 5) {
                     if (MFDataAttachments.getMovementStateMachine(player) != PlayerMovementStateMachine.SLIDE) {
                         PlayerMovementStateMachine.ROLL.setAsMovementState(player, false);
                     }

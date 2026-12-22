@@ -25,7 +25,6 @@ public class MFDataAttachments {
     public static final Supplier<AttachmentType<PlayerMovementStateMachine>> MOVEMENT_STATE = ATTACHMENT_TYPES.register(
             "movement_state", () -> AttachmentType.builder(() -> PlayerMovementStateMachine.VANILLA)
                     .serialize(PlayerMovementStateMachine.CODEC)
-                    .sync(PlayerMovementStateMachine.STREAM_CODEC)
                     .build()
     );
 

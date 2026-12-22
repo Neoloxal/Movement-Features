@@ -13,7 +13,9 @@ public class MFClientPayloadHandler {
     public static void movementStateSuccessHandler(ClientboundMovementStateSuccessPacket payload, IPayloadContext context) {
         context.enqueueWork(() -> {
             Player player = Minecraft.getInstance().level.getPlayerByUUID(payload.player());
-            if (player != null && MFDataAttachments.getMovementStateMachine(player) == payload.newState()) {
+            if (player != null) {
+                player.setData(MFDataAttachments.MOVEMENT_STATE.get(), payload.newState());
+
                 PlayerAnimationController controller = ClientHelper.getAnimationController(player);
                 controller.stop();
                 controller.setFirstPersonMode(FirstPersonMode.NONE);

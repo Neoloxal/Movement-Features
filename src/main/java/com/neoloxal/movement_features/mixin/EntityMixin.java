@@ -53,6 +53,9 @@ public abstract class EntityMixin {
     @Shadow
     private boolean onGround;
 
+    @Shadow
+    public int invulnerableTime;
+
     @Inject(method = "collide", at = @At("RETURN"), cancellable = true)
     private void collideMixin(Vec3 vec, CallbackInfoReturnable<Vec3> cir,
                               @Local(ordinal = 1) Vec3 outVec, @Local(ordinal = 0) AABB aabb, @Local(ordinal = 0) List<VoxelShape> list, @Local(ordinal = 0) boolean flag, @Local(ordinal = 1) boolean flag1, @Local(ordinal = 2) boolean flag2) {
@@ -112,6 +115,6 @@ public abstract class EntityMixin {
         } else {
             PacketDistributor.sendToServer(new ServerboundBonkPacket(player.getUUID(), inVec));
         }
-        PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
+        PlayerMovementStateMachine.VANILLA.setAsMovementState(player, player instanceof ServerPlayer);
     }
 }
