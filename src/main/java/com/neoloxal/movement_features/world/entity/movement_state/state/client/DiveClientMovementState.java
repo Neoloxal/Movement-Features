@@ -17,6 +17,7 @@ import java.util.Optional;
 public class DiveClientMovementState extends AbstractClientPlayerMovementState {
     private static final Optional<Lazy<KeyMapping>> KEY_MAPPING = Optional.of(MFKeyMappings.DIVE);
     private static final ResourceLocation ANIMATION_ID = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "dive");
+    private static final ResourceLocation FIRST_PERSON_ANIMATION_ID = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "dive_first_person");
 
     @Override
     public PlayerMovementStateMachine getStateMachineState() {
@@ -26,7 +27,7 @@ public class DiveClientMovementState extends AbstractClientPlayerMovementState {
     @Override
     public void enterState(Player player) {
         PlayerAnimationController controller = ClientHelper.getAnimationController(player);
-        controller.triggerAnimation(ANIMATION_ID);
+        controller.triggerAnimation(ClientHelper.isFirstPersonAndLocal(player) ? FIRST_PERSON_ANIMATION_ID : ANIMATION_ID);
         controller.setFirstPersonConfiguration(new FirstPersonConfiguration()
                 .setShowLeftArm(true)
                 .setShowRightArm(true));

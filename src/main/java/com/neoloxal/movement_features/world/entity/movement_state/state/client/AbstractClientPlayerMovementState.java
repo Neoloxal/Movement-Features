@@ -2,6 +2,7 @@ package com.neoloxal.movement_features.world.entity.movement_state.state.client;
 
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.Lazy;
 
@@ -27,5 +28,4 @@ public abstract class AbstractClientPlayerMovementState {
     public void onKeyPressed(Player player, PlayerMovementStateMachine playerMovementStateMachine) {
         this.getStateMachineState().setAsMovementState(player, false);
     }
-
 }

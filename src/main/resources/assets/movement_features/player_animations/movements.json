@@ -85,7 +85,7 @@
 				},
 				"body": {
 					"rotation": [90, 0, 0],
-					"position": [0, -17, 6]
+					"position": [0, -17, -1]
 				},
 				"cape": {
 					"rotation": {
@@ -94,6 +94,29 @@
 						"0.25": [0, 0, 0],
 						"0.3333": [2.5, 0, 0]
 					}
+				}
+			}
+		},
+		"dive_first_person": {
+			"loop": true,
+			"animation_length": 0.3333,
+			"bones": {
+				"right_arm": {
+					"rotation": {
+						"0.0": [-97.5, 0, 0],
+						"0.1667": [-82.5, 0, 0],
+						"0.3333": [-97.5, 0, 0]
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": [-82.5, 0, 0],
+						"0.1667": [-97.5, 0, 0],
+						"0.3333": [-82.5, 0, 0]
+					}
+				},
+				"body": {
+					"position": [0, -20, 0]
 				}
 			}
 		},
@@ -236,7 +259,21 @@
 				},
 				"body": {
 					"rotation": [-90, 0, 0],
-					"position": [0, -16, -8]
+					"position": [0, -16, -2]
+				}
+			}
+		},
+		"slide_first_person": {
+			"loop": true,
+			"bones": {
+				"right_arm": {
+					"rotation": [-90, 0, 0]
+				},
+				"left_arm": {
+					"rotation": [-90, 0, 0]
+				},
+				"body": {
+					"position": [0, -20, 0]
 				}
 			}
 		},

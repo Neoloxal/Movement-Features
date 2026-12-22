@@ -19,6 +19,7 @@ import java.util.Optional;
 public class SlideClientMovementState extends AbstractClientPlayerMovementState {
     private static final Optional<Lazy<KeyMapping>> KEY_MAPPING = Optional.of(MFKeyMappings.SLIDE);
     private static final ResourceLocation ANIMATION_ID = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "slide");
+    private static final ResourceLocation FIRST_PERSON_ANIMATION_ID = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "slide_first_person");
 
     @Override
     public PlayerMovementStateMachine getStateMachineState() {
@@ -30,7 +31,7 @@ public class SlideClientMovementState extends AbstractClientPlayerMovementState 
         player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), new DirectionalVelocityHolder(0.8, player.getViewYRot(1), 0, 0.8));
 
         PlayerAnimationController controller = ClientHelper.getAnimationController(player);
-        controller.triggerAnimation(ANIMATION_ID);
+        controller.triggerAnimation(ClientHelper.isFirstPersonAndLocal(player) ? FIRST_PERSON_ANIMATION_ID : ANIMATION_ID);
         controller.setFirstPersonConfiguration(new FirstPersonConfiguration()
                 .setShowLeftArm(true)
                 .setShowRightArm(true));
