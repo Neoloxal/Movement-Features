@@ -2,7 +2,8 @@ package com.neoloxal.movement_features.listener;
 
 import com.mojang.brigadier.Command;
 import com.mojang.logging.LogUtils;
-import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.compat.VeilSafeUtil;
+import com.neoloxal.movement_features.compat.VeilUtil;
 import com.neoloxal.movement_features.configuration.MFClientConfig;
 import com.neoloxal.movement_features.configuration.MFServerConfig;
 import com.neoloxal.movement_features.keymapping.MFKeyMappings;
@@ -12,7 +13,6 @@ import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
 import com.neoloxal.movement_features.world.entity.movement_state.state.BulletTimeMovementState;
 import com.neoloxal.movement_features.world.entity.movement_state.state.client.AbstractClientPlayerMovementState;
-import foundry.veil.api.client.render.VeilRenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -21,15 +21,10 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 public class MFClientGameEvents {
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -37,7 +32,7 @@ public class MFClientGameEvents {
     @SubscribeEvent
     public static void onJoin(ClientPlayerNetworkEvent.LoggingIn event) {
         if (MFClientConfig.CONFIG.enableSpeedShader.get()) {
-            ClientHelper.Veil.addPostProcess(ClientHelper.Veil.ShaderLocations.SPEED_SHADER);
+            VeilSafeUtil.addPostProcess(VeilSafeUtil.ShaderLocations.SPEED_SHADER);
         }
     }
 
@@ -91,13 +86,13 @@ public class MFClientGameEvents {
             } else {
                 bulletTransitionProgress = 0;
             }
-            ClientHelper.Veil.setUniform(ClientHelper.Veil.ShaderLocations.SEPIA_SHADER, "transitionProgress", uniform -> uniform.setFloat(bulletTransitionProgress));
+            VeilSafeUtil.setUniformFloat(VeilSafeUtil.ShaderLocations.SEPIA_SHADER, "transitionProgress", bulletTransitionProgress);
         }
 
         if (MFClientConfig.CONFIG.enableSpeedShader.get()) {
             double speed = player.getDeltaMovement().horizontalDistance();
             float speedProgress = (float) Math.min(1.1, Math.max(0, speed - 0.6) / 1.1);
-            ClientHelper.Veil.setUniform(ClientHelper.Veil.ShaderLocations.SPEED_SHADER, "speedProgress", uniform -> uniform.setFloat(speedProgress));
+            VeilSafeUtil.setUniformFloat(VeilSafeUtil.ShaderLocations.SPEED_SHADER, "speedProgress", speedProgress);
         }
     }
 

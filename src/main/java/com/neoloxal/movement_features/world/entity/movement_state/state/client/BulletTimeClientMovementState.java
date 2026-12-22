@@ -1,10 +1,11 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state.client;
 
+import com.neoloxal.movement_features.compat.VeilSafeUtil;
+import com.neoloxal.movement_features.compat.VeilUtil;
 import com.neoloxal.movement_features.configuration.MFClientConfig;
 import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.movement_state.state.BulletTimeMovementState;
-import foundry.veil.api.client.render.VeilRenderSystem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
@@ -30,7 +31,7 @@ public class BulletTimeClientMovementState extends AbstractClientPlayerMovementS
             player.setDeltaMovement(timeScaledVelocity);
         }
         if (MFClientConfig.CONFIG.enableSepiaShader.get()) {
-            ClientHelper.Veil.addPostProcess(ClientHelper.Veil.ShaderLocations.SEPIA_SHADER);
+            VeilSafeUtil.addPostProcess(VeilSafeUtil.ShaderLocations.SEPIA_SHADER);
         }
     }
 
@@ -41,7 +42,7 @@ public class BulletTimeClientMovementState extends AbstractClientPlayerMovementS
             player.setDeltaMovement(timeScaledVelocity);
         }
         if (MFClientConfig.CONFIG.enableSepiaShader.get()) {
-            ClientHelper.Veil.removePostProcess(ClientHelper.Veil.ShaderLocations.SEPIA_SHADER);
+            VeilSafeUtil.removePostProcess(VeilSafeUtil.ShaderLocations.SEPIA_SHADER);
         }
     }
 }

@@ -2,6 +2,8 @@ package com.neoloxal.movement_features.listener;
 
 import com.mojang.logging.LogUtils;
 import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.compat.VeilSafeUtil;
+import com.neoloxal.movement_features.compat.VeilUtil;
 import com.neoloxal.movement_features.configuration.MFClientConfig;
 import com.neoloxal.movement_features.network.handler.MFClientPayloadHandler;
 import com.neoloxal.movement_features.network.handler.MFServerPayloadHandler;
@@ -60,13 +62,13 @@ public class MFModEvents {
         ModConfig config = event.getConfig();
         if (config.getType() == ModConfig.Type.CLIENT && Objects.equals(config.getModId(), MovementFeatures.MODID)) {
             if (!MFClientConfig.CONFIG.enableSpeedShader.getAsBoolean()) {
-                ClientHelper.Veil.removePostProcess(ClientHelper.Veil.ShaderLocations.SPEED_SHADER);
+                VeilSafeUtil.removePostProcess(VeilSafeUtil.ShaderLocations.SPEED_SHADER);
             }
             if (MFClientConfig.CONFIG.enableSpeedShader.getAsBoolean()) {
-                ClientHelper.Veil.addPostProcess(ClientHelper.Veil.ShaderLocations.SPEED_SHADER);
+                VeilSafeUtil.addPostProcess(VeilSafeUtil.ShaderLocations.SPEED_SHADER);
             }
             if (!MFClientConfig.CONFIG.enableSepiaShader.getAsBoolean()) {
-                ClientHelper.Veil.removePostProcess(ClientHelper.Veil.ShaderLocations.SEPIA_SHADER);
+                VeilSafeUtil.removePostProcess(VeilSafeUtil.ShaderLocations.SEPIA_SHADER);
             }
         }
     }

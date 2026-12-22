@@ -1,10 +1,5 @@
 package com.neoloxal.movement_features.world.entity.movement_state;
 
-import net.minecraft.client.KeyMapping;
-import net.neoforged.neoforge.common.util.Lazy;
-
-import java.util.Optional;
-
 public class MovementStateExitType {
     public static final MovementStateExitType OTHER = new MovementStateExitType(false, false, false);
 

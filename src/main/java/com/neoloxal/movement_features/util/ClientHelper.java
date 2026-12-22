@@ -51,29 +51,4 @@ public class ClientHelper {
     public static void registerClientStateMachine(PlayerMovementStateMachine stateMachine, ClientPlayerMovementStateMachine clientStateMachine) {
         stateMachineMap.put(stateMachine, clientStateMachine);
     }
-
-    public static class Veil {
-        public static void addPostProcess(ResourceLocation pipeline) {
-            if (ModList.get().isLoaded("veil")) {
-                VeilRenderSystem.renderer().getPostProcessingManager().add(pipeline);
-            }
-        }
-
-        public static void removePostProcess(ResourceLocation pipeline) {
-            if (ModList.get().isLoaded("veil")) {
-                VeilRenderSystem.renderer().getPostProcessingManager().remove(pipeline);
-            }
-        }
-
-        public static void setUniform(ResourceLocation pipeline, String uniform, Consumer<ShaderUniformAccess> consumer) {
-            if (ModList.get().isLoaded("veil")) {
-                consumer.accept(VeilRenderSystem.renderer().getPostProcessingManager().getPipeline(pipeline).getUniform(uniform));
-            }
-        }
-
-        public static class ShaderLocations {
-            public static final ResourceLocation SPEED_SHADER = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "speed_lines");
-            public static final ResourceLocation SEPIA_SHADER = ResourceLocation.fromNamespaceAndPath(MovementFeatures.MODID, "sepia");
-        }
-    }
 }

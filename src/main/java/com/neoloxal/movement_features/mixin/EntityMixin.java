@@ -4,16 +4,11 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.configuration.MFServerConfig;
-import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
 import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
+import com.neoloxal.movement_features.compat.RagdollUtil;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
-import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
-import dev.leo.sableplayerragdoll.api.DespawnCondition;
-import dev.leo.sableplayerragdoll.api.RagdollAPI;
-import dev.leo.sableplayerragdoll.api.RagdollLaunchOptions;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -21,7 +16,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -107,17 +101,6 @@ public abstract class EntityMixin {
 
     @Unique
     private void movementFeatures$ragdoll(Player player, Vec3 inVec) {
-        if (!ModList.get().isLoaded("sable_ragdolls")) return;
-        RagdollLaunchOptions options = RagdollLaunchOptions.builder()
-                .autoSeat(true)
-                .despawnConditions(List.of(DespawnCondition.afterTicks(20)))
-                .lockDismount(false)
-                .build();
-        if (player instanceof ServerPlayer serverPlayer) {
-            RagdollAPI.launch(serverPlayer, inVec.reverse().scale(3), options);
-        } else {
-            PacketDistributor.sendToServer(new ServerboundBonkPacket(player.getUUID(), inVec));
-        }
-        PlayerMovementStateMachine.VANILLA.setAsMovementState(player, player instanceof ServerPlayer);
+        if (ModList.get().isLoaded("sable_ragdolls")) RagdollUtil.bonkPlayer(player, inVec);
     }
 }
