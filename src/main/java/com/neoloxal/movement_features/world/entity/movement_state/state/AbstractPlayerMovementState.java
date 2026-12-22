@@ -11,6 +11,8 @@ import java.util.Optional;
 public abstract class AbstractPlayerMovementState {
     public abstract PlayerMovementStateMachine getStateMachineState();
 
+    public abstract boolean isEnabled();
+
     public void enterState(Player player) {}
 
     public void tick(Player player) {}

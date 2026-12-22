@@ -3,6 +3,7 @@ package com.neoloxal.movement_features.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.neoloxal.movement_features.MovementFeatures;
+import com.neoloxal.movement_features.configuration.MFServerConfig;
 import com.neoloxal.movement_features.network.payload.ServerboundBonkPacket;
 import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -62,12 +64,12 @@ public abstract class EntityMixin {
         if ((flag || flag2) && cir.getReturnValue().equals(outVec)) {
             if ((Entity) (Object) this instanceof Player player) {
                 player.setData(MFDataAttachments.EXTRA_VELOCITY.get(), DirectionalVelocityHolder.NONE);
-                if (MFDataAttachments.getMovementState(player).canBonk()) {
+                if (MFServerConfig.CONFIG.enableBonk.get() && MFDataAttachments.getMovementState(player).canBonk()) {
                     movementFeatures$ragdoll(player, vec);
                 }
             }
         }
-        if (this.maxUpStep() > 0.0F && this.onGround() && vec.y < 0 && !flag1) {
+        if (this.maxUpStep() > 0.0F && this.onGround() && vec.y < 0 && !flag1 && MFServerConfig.CONFIG.enableStepDown.getAsBoolean()) {
             Vec3 movement = cir.getReturnValue();
             AABB aabb1 = aabb.move(movement);
 
@@ -105,6 +107,7 @@ public abstract class EntityMixin {
 
     @Unique
     private void movementFeatures$ragdoll(Player player, Vec3 inVec) {
+        if (!ModList.get().isLoaded("sable_ragdolls")) return;
         RagdollLaunchOptions options = RagdollLaunchOptions.builder()
                 .autoSeat(true)
                 .despawnConditions(List.of(DespawnCondition.afterTicks(20)))

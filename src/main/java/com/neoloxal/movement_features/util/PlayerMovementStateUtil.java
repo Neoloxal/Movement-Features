@@ -22,7 +22,8 @@ public class PlayerMovementStateUtil {
         if (oldState != newState) {
             boolean flag  = newState == PlayerMovementStateMachine.VANILLA;
             boolean flag1 = player.getFoodData().getFoodLevel() > 6 || ((ServerPlayer) player).gameMode.isCreative();
-            if (flag1 || flag) {
+            boolean flag2 = newState.getMovementState().isEnabled();
+            if ((flag1 || flag) && flag2) {
                 player.setData(MFDataAttachments.MOVEMENT_STATE.get(), newState);
                 player.setData(MFDataAttachments.STATE_TICKS.get(), 0);
                 if (((ServerPlayer) player).gameMode.isSurvival()) {

@@ -36,7 +36,7 @@ public class MovementStateGuiLayer implements LayeredDraw.Layer {
         double speed = player.getDeltaMovement().horizontalDistance();
         renderDebugString(guiGraphics, 6, "Speed: %s", speed);
 
-        float speedProgress = (float) (Math.max(0, speed - 0.7) / 1.3);
+        float speedProgress = (float) Math.min(1.1, Math.max(0, speed - 0.6) / 1.1);
         renderDebugString(guiGraphics, 7, "Speed Progress: %s", speedProgress);
     }
 

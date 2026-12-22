@@ -1,7 +1,29 @@
 {
+  "movement_features.configuration.effects": "Effects",
+  "movement_features.configuration.enable_roll_camera": "Enable Camera Roll",
+  "movement_features.configuration.compat": "Compat",
+  "movement_features.configuration.veil": "Veil",
+  "movement_features.configuration.enable_speed_shader": "Enable Speed Lines",
+  "movement_features.configuration.enable_sepia_shader": "Enable Sepia Shader",
+  "movement_features.configuration.enabled_movements": "Enabled Movements",
+
+  "movement_features.configuration.enable_step_down": "Enable Step Down",
+  "movement_features.configuration.enable_double_jump": "Enable Double Jump",
+  "movement_features.configuration.enable_mantling": "Enable Mantling",
+  "movement_features.configuration.enable_crawl": "Enable Crawl",
+  "movement_features.configuration.enable_dive": "Enable Dive",
+  "movement_features.configuration.enable_slide": "Enable Slide",
+  "movement_features.configuration.enable_roll": "Enable Roll",
+  "movement_features.configuration.enable_bullet_time": "Enable Bullet Time",
+  "movement_features.configuration.enable_dodge": "Enable Dodge",
+
+  "movement_features.configuration.sable_ragdolls": "Sable: Radgolls",
+  "movement_features.configuration.enable_bonk": "Enable Bonk",
+
   "key.movement_features.crawl": "Crawl",
   "key.movement_features.dive": "Dive",
   "key.movement_features.slide": "Slide",
   "key.movement_features.dodge": "Dodge",
+
   "commands.movement_features.not_movement_state": "You need to enter a movement state!"
 }

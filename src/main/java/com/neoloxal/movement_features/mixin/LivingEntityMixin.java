@@ -2,6 +2,7 @@ package com.neoloxal.movement_features.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.neoloxal.movement_features.configuration.MFServerConfig;
 import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
@@ -32,7 +33,10 @@ public abstract class LivingEntityMixin extends Entity {
             )
     )
     private boolean aiStepMixin(boolean original) {
-        return this.getData(MFDataAttachments.JUMPS_LEFT) > 0;
+        if (MFServerConfig.CONFIG.enableDoubleJump.getAsBoolean()) {
+            return this.getData(MFDataAttachments.JUMPS_LEFT) > 0;
+        }
+        return original;
     }
 
     @ModifyReturnValue(method = "getDefaultGravity", at = @At("RETURN"))

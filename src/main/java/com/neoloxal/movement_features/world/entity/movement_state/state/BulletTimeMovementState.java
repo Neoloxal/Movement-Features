@@ -1,5 +1,6 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state;
 
+import com.neoloxal.movement_features.configuration.MFServerConfig;
 import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
@@ -58,6 +59,11 @@ public class BulletTimeMovementState extends AbstractPlayerMovementState {
     @Override
     public PlayerMovementStateMachine getStateMachineState() {
         return PlayerMovementStateMachine.BULLET_TIME;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return MFServerConfig.CONFIG.enableBulletTime.getAsBoolean();
     }
 
     @Override

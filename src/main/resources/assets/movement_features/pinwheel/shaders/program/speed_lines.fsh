@@ -23,6 +23,11 @@ float lerp(float start, float end, float delta) {
 void main() {
     vec4 previousColor = texture(DiffuseSampler0, texCoord);
 
+    if (speedProgress <= 0.0) {
+        fragColor = previousColor;
+        return;
+    }
+
     vec2 centered = texCoord - 0.5;
     float centerDistance = length(centered);
 

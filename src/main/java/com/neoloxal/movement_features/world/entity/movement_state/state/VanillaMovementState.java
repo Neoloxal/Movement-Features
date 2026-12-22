@@ -14,6 +14,11 @@ public class VanillaMovementState extends AbstractPlayerMovementState {
     }
 
     @Override
+    public boolean isEnabled() {
+        return true;
+    }
+
+    @Override
     public MovementStateExitType getExitType() {
         return MovementStateExitType.OTHER;
     }

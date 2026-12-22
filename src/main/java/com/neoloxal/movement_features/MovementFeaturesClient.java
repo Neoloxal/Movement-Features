@@ -14,6 +14,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = MovementFeatures.MODID, dist = Dist.CLIENT)
@@ -24,6 +26,8 @@ public class MovementFeaturesClient {
         modEventBus.register(MFClientModEvents.class);
         NeoForge.EVENT_BUS.register(MFClientGameEvents.class);
         MFKeyMappings.register();
+
+        modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(ANIMATION_LAYER_ID, 1501,
                 player -> new PlayerAnimationController(player,

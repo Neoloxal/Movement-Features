@@ -1,5 +1,6 @@
 package com.neoloxal.movement_features.world.entity.movement_state.state;
 
+import com.neoloxal.movement_features.configuration.MFServerConfig;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementRestriction;
 import com.neoloxal.movement_features.world.entity.movement_state.MovementStateExitType;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
@@ -24,6 +25,11 @@ public class DiveMovementState extends AbstractPlayerMovementState {
     @Override
     public PlayerMovementStateMachine getStateMachineState() {
         return PlayerMovementStateMachine.DIVE;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return MFServerConfig.CONFIG.enableDive.getAsBoolean();
     }
 
     @Override
