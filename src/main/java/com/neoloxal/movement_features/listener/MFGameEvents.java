@@ -9,12 +9,15 @@ import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovement
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.attribute.MFAttributes;
 import com.neoloxal.movement_features.world.entity.movement_state.state.AbstractPlayerMovementState;
+import com.neoloxal.movement_features.world.entity.movement_state.state.BulletTimeMovementState;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -98,13 +101,28 @@ public class MFGameEvents {
 
     @SubscribeEvent
     public static void onPlayerUsing(LivingEntityUseItemEvent.Tick event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
+        if (event.getEntity() instanceof Player player) {
             boolean flag  = MFDataAttachments.getMovementStateMachine(player) == PlayerMovementStateMachine.VANILLA;
             boolean flag1 = event.getItem().is(Tags.Items.TOOLS_BOW);
-            boolean flag2 = player.onGround();
-            boolean flag3 = player.getFoodData().getFoodLevel() <= 6 && player.gameMode.isSurvival();
-            if (!flag && flag1 && (flag2 || flag3)) {
-                PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
+            if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+                boolean flag2 = serverPlayer.onGround();
+                boolean flag3 = serverPlayer.getFoodData().getFoodLevel() <= 6 && serverPlayer.gameMode.isSurvival();
+                if (!flag && flag1 && (flag2 || flag3)) {
+                    PlayerMovementStateMachine.VANILLA.setAsMovementState(player, true);
+                }
+            }
+            if (!flag && flag1) {
+                boolean isSinglePlayer;
+                if (player.level() instanceof ServerLevel serverLevel) {
+                    isSinglePlayer = serverLevel.getServer().isSingleplayer();
+                } else {
+                    isSinglePlayer = ClientHelper.isSingleplayer();
+                }
+                if (isSinglePlayer) {
+                    float timeScale = ((BulletTimeMovementState) PlayerMovementStateMachine.BULLET_TIME.getMovementState()).timeScale;
+                    int extraTicks = Math.round(1f / timeScale) - 1;
+                    event.setDuration(Math.max(1, event.getDuration() - extraTicks));
+                }
             }
         }
     }
