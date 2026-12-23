@@ -6,14 +6,18 @@ import com.neoloxal.movement_features.util.ClientHelper;
 import com.neoloxal.movement_features.util.DirectionalVelocityHolder;
 import com.neoloxal.movement_features.world.entity.attachment.MFDataAttachments;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
+import com.zigythebird.playeranim.animation.PlayerAnimResources;
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranimcore.animation.Animation;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.util.Lazy;
 
+import java.util.Map;
 import java.util.Optional;
 
 public class SlideClientMovementState extends AbstractClientPlayerMovementState {
@@ -43,6 +47,23 @@ public class SlideClientMovementState extends AbstractClientPlayerMovementState 
     public void tick(Player player) {
         if (player.getData(MFDataAttachments.EXTRA_VELOCITY.get()).velocity() < 0.05) {
             PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
+        }
+
+        PlayerAnimationController controller = ClientHelper.getAnimationController(player);
+        ResourceLocation currentAnimation = null;
+        for (Map.Entry<ResourceLocation, Animation> entry : PlayerAnimResources.getAnimations().entrySet()) {
+            if (entry.getValue().uuid().equals(controller.getCurrentAnimationInstance().uuid())) {
+                currentAnimation = entry.getKey();
+                break;
+            }
+        }
+        if (currentAnimation != null) {
+            boolean isAnimationFirstPerson = currentAnimation.equals(FIRST_PERSON_ANIMATION_ID);
+            if (!Minecraft.getInstance().options.getCameraType().isFirstPerson() && isAnimationFirstPerson) {
+                controller.triggerAnimation(ANIMATION_ID);
+            } else if (Minecraft.getInstance().options.getCameraType().isFirstPerson() && !isAnimationFirstPerson) {
+                controller.triggerAnimation(FIRST_PERSON_ANIMATION_ID);
+            }
         }
     }
 

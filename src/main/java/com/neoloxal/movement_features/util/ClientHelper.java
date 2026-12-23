@@ -1,6 +1,5 @@
 package com.neoloxal.movement_features.util;
 
-import com.neoloxal.movement_features.MovementFeatures;
 import com.neoloxal.movement_features.MovementFeaturesClient;
 import com.neoloxal.movement_features.world.entity.movement_state.ClientPlayerMovementStateMachine;
 import com.neoloxal.movement_features.world.entity.movement_state.PlayerMovementStateMachine;
@@ -8,17 +7,13 @@ import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationAccess;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
 import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
-import foundry.veil.api.client.render.VeilRenderSystem;
-import foundry.veil.api.client.render.shader.uniform.ShaderUniformAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.fml.ModList;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Consumer;
 
 public class ClientHelper {
     private static final Map<PlayerMovementStateMachine, ClientPlayerMovementStateMachine> stateMachineMap = new HashMap<>();
