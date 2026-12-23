@@ -26,7 +26,7 @@ public class MFServerConfig {
     public final ModConfigSpec.BooleanValue enableBonk;
 
     // Checks
-    private static final Supplier<Boolean> HAS_RAGDOLLS = () -> ModList.get().isLoaded("sable_ragdolls");
+    private static final Supplier<Boolean> HAS_RAGDOLLS = () -> ModList.get().isLoaded("sable_player_ragdoll");
     
     private MFServerConfig(ModConfigSpec.Builder builder) {
         builder.push("enabled_movements");
@@ -44,7 +44,7 @@ public class MFServerConfig {
         enableDodge = builder.define("enable_dodge", true);
         
         builder.pop();
-        builder.push("compat.sable_ragdolls");
+        builder.push("compat.sable_player_ragdoll");
         
         enableBonk = builder.define("enable_bonk", true);
         

@@ -17,7 +17,7 @@
   "movement_features.configuration.enable_bullet_time": "Enable Bullet Time",
   "movement_features.configuration.enable_dodge": "Enable Dodge",
 
-  "movement_features.configuration.sable_ragdolls": "Sable: Radgolls",
+  "movement_features.configuration.sable_player_ragdoll": "Sable Radgolls",
   "movement_features.configuration.enable_bonk": "Enable Bonk",
 
   "key.movement_features.crawl": "Crawl",

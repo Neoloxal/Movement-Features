@@ -102,6 +102,6 @@ public abstract class EntityMixin {
 
     @Unique
     private void movementFeatures$ragdoll(Player player, Vec3 inVec) {
-        if (ModList.get().isLoaded("sable_ragdolls")) RagdollUtil.bonkPlayer(player, inVec);
+        if (ModList.get().isLoaded("sable_player_ragdoll")) RagdollUtil.bonkPlayer(player, inVec);
     }
 }

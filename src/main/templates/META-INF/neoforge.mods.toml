@@ -80,7 +80,7 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependancies."${mod_id}"]]
-modId = "sable_ragdolls"
+modId = "sable_player_ragdoll"
 type = "optional"
 version_range = "[0.8.1,)"
 ordering = "NONE"

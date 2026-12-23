@@ -63,7 +63,7 @@ public class MFClientGameEvents {
             if (currentMovementState.getExitType().exitFromCrouch()) exitConditions.add(options.keyShift.isDown());
             if (currentMovementState.getExitType().exitFromJump()) exitConditions.add(options.keyJump.isDown() && player.getData(MFDataAttachments.JUMPS_LEFT.get()) > 0);
             AbstractClientPlayerMovementState clientMovementState = ClientHelper.getClientStateMachine(currentMovementState.getStateMachineState()).getMovementState();
-            if (clientMovementState.exitFromKey() && clientMovementState.getKeyMapping().isPresent()) exitConditions.add(clientMovementState.getKeyMapping().get().get().isDown());
+            if (clientMovementState.exitFromKey() && clientMovementState.getKeyMapping().isPresent()) exitConditions.add(clientMovementState.getKeyMapping().get().get().consumeClick());
             for (boolean exit : exitConditions) {
                 if (exit) {
                     PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
