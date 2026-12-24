@@ -75,7 +75,7 @@ side = "BOTH"
 [[dependancies."${mod_id}"]]
 modId = "player_animaton_library"
 type = "required"
-version_range = "[1.1.6,)"
+version_range = "[1.1.7,)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -89,7 +89,7 @@ side = "BOTH"
 [[dependancies."${mod_id}"]]
 modId = "veil"
 type = "optional"
-version_range = "[4.6.0,)"
+version_range = "[4.6.1,)"
 ordering = "NONE"
 side = "CLIENT"
 
