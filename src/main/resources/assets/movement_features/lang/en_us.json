@@ -10,6 +10,7 @@
   "movement_features.configuration.enable_step_down": "Enable Step Down",
   "movement_features.configuration.enable_double_jump": "Enable Double Jump",
   "movement_features.configuration.enable_mantling": "Enable Mantling",
+  "movement_features.configuration.enable_elytra_exit": "Enable Elytra Exit",
   "movement_features.configuration.enable_crawl": "Enable Crawl",
   "movement_features.configuration.enable_dive": "Enable Dive",
   "movement_features.configuration.enable_slide": "Enable Slide",

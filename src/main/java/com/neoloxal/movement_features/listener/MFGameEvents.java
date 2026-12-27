@@ -22,6 +22,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -60,6 +61,11 @@ public class MFGameEvents {
                     }
                 } else if (movementState.getExitType().exitFromLanding()) {
                     PlayerMovementStateMachine.VANILLA.setAsMovementState(player, false);
+                }
+                if (player.level().isClientSide()) {
+                    if (player.getData(MFDataAttachments.FALL_FLYING_TIME.get()) > 0) {
+                        player.setData(MFDataAttachments.FALL_FLYING_TIME.get(), 0);
+                    }
                 }
             }
         } else {

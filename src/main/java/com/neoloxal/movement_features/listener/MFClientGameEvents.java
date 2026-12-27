@@ -72,6 +72,7 @@ public class MFClientGameEvents {
             }
         }
 
+        // Set Mantling
         boolean mantleFlag = !player.onGround() && !player.getAbilities().flying && (options.keyJump.isDown() && currentMovementState.getMovementRestriction().canJump()) && MFServerConfig.CONFIG.enableMantling.getAsBoolean();
         if (player.getData(MFDataAttachments.MANTLING.get()) != mantleFlag) {
             player.setData(MFDataAttachments.MANTLING.get(), mantleFlag);
@@ -91,8 +92,23 @@ public class MFClientGameEvents {
 
         if (MFClientConfig.CONFIG.enableSpeedShader.get()) {
             double speed = player.getDeltaMovement().horizontalDistance();
-            float speedProgress = (float) Math.min(1.1, Math.max(0, speed - 0.6) / 1.1);
+            float speedProgress = (float) Math.min(1.1, Math.max(0, speed - 0.6) / 1);
             VeilSafeUtil.setUniformFloat(VeilSafeUtil.ShaderLocations.SPEED_SHADER, "speedProgress", speedProgress);
+        }
+
+        // Elytra
+        if (MFServerConfig.CONFIG.enableElytraExit.getAsBoolean()) {
+            if (player.isFallFlying()) {
+                int fallFlyingTime = player.getData(MFDataAttachments.FALL_FLYING_TIME.get()) + 1;
+                player.setData(MFDataAttachments.FALL_FLYING_TIME.get(), fallFlyingTime);
+
+                if (fallFlyingTime > 10) {
+                    if (options.keyJump.isDown()) {
+                        player.stopFallFlying();
+                        player.setData(MFDataAttachments.FALL_FLYING_TIME.get(), 0);
+                    }
+                }
+            }
         }
     }
 

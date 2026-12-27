@@ -13,6 +13,7 @@ public class MFServerConfig {
     public final ModConfigSpec.BooleanValue enableStepDown;
     public final ModConfigSpec.BooleanValue enableDoubleJump;
     public final ModConfigSpec.BooleanValue enableMantling;
+    public final ModConfigSpec.BooleanValue enableElytraExit;
 
     // States
     public final ModConfigSpec.BooleanValue enableCrawl;
@@ -34,6 +35,7 @@ public class MFServerConfig {
         enableStepDown = builder.define("enable_step_down", true);
         enableDoubleJump = builder.define("enable_double_jump", true);
         enableMantling = builder.define("enable_mantling", true);
+        enableElytraExit = builder.define("enable_elytra_exit", true);
 
         // States
         enableCrawl = builder.define("enable_crawl", true);

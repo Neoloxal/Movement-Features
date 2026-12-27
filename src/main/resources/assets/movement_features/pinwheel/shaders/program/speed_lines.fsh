@@ -8,7 +8,7 @@ uniform float pi = 3.14;
 
 uniform int points = 24;
 uniform float outerRadius = 0.8;
-uniform float innerRadius = 0.2;
+uniform float innerRadius = 0.3;
 
 uniform float GameTime;
 

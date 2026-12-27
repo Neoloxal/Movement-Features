@@ -44,6 +44,10 @@ public class MFDataAttachments {
             "slide_buffer", () -> AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
     );
 
+    public static final Supplier<AttachmentType<Integer>> FALL_FLYING_TIME = ATTACHMENT_TYPES.register(
+            "fall_flying_time", () -> AttachmentType.builder(() -> 0).build()
+    );
+
     public static final Supplier<AttachmentType<Boolean>> MANTLING = booleanAttachmentSynced("mantling", false);
 
     public static final Supplier<AttachmentType<Boolean>> SHOW_DEBUG = ATTACHMENT_TYPES.register(
